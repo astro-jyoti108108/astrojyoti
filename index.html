@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@astro_jyoti — Ведичний компас Джйотіш</title>
+  <title>@astro_jyoti — Дізнайся свій справжній знак зодіаку по Джйотіш</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,6 @@
       --gold-deep: #A98F54;
       --ink-dark: #252722;
       --ink-muted: #5C5E56;
-      --border-light: rgba(234, 229, 220, 0.22);
       --border-gold: rgba(200, 176, 121, 0.45);
       --shadow-dark: 0 18px 45px rgba(0, 0, 0, 0.35);
     }
@@ -36,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Тонкі небесні орбіти на фоні */
     body::before, body::after {
       content: "";
       position: fixed;
@@ -67,7 +65,6 @@
       z-index: 1;
     }
 
-    /* Верхня панель навігації */
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -112,7 +109,7 @@
       color: var(--ink-dark);
     }
 
-    /* Блок автора у темній естетиці */
+    /* Hero Author Section */
     .hero-section {
       text-align: center;
       padding: 10px 12px 26px;
@@ -135,7 +132,6 @@
       padding: 4px;
       border: 1px solid var(--gold);
       background: radial-gradient(circle, rgba(200,176,121,0.2) 0%, transparent 72%);
-      position: relative;
     }
 
     .avatar-ring img {
@@ -149,27 +145,21 @@
 
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 33px;
+      font-size: 32px;
       font-weight: 500;
-      line-height: 1.18;
+      line-height: 1.2;
       margin-bottom: 8px;
       color: var(--parchment);
-      letter-spacing: 0.01em;
-    }
-
-    h1 span.gold-italic {
-      font-style: italic;
-      color: var(--gold);
     }
 
     .subtitle {
       font-size: 14px;
       color: #C7C2B8;
-      max-width: 410px;
+      max-width: 420px;
       margin: 0 auto;
     }
 
-    /* Пергаментні картки */
+    /* Warm Parchment Cards */
     .parchment-card {
       background: var(--parchment);
       color: var(--ink-dark);
@@ -208,7 +198,7 @@
       line-height: 1.2;
     }
 
-    /* Інтерактивна картка дня */
+    /* Daily Guidance Card */
     .daily-cover {
       background: linear-gradient(155deg, #272924 0%, #1E201C 100%);
       color: var(--parchment);
@@ -292,7 +282,33 @@
       margin-bottom: 18px;
     }
 
-    /* Кнопки */
+    /* Story preview fallback for mobile/Instagram browser */
+    .story-preview-wrap {
+      display: none;
+      margin-top: 16px;
+      text-align: center;
+      background: #EAE5DC;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid #CFC8BA;
+    }
+    .story-preview-wrap.visible { display: block; }
+    .story-preview-wrap p {
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .story-preview-wrap img {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
     .btn-gold {
       display: inline-block;
       width: 100%;
@@ -356,7 +372,7 @@
       background: rgba(37, 39, 34, 0.07);
     }
 
-    /* Поля форми */
+    /* Form Controls */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -397,7 +413,7 @@
       background: #FFFFFF;
     }
 
-    /* Результати розрахунку */
+    /* Calculator Results */
     .result-box {
       display: none;
       margin-top: 20px;
@@ -438,7 +454,7 @@
       color: var(--ink-muted);
     }
 
-    /* Спливаюче сповіщення */
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -456,6 +472,8 @@
       pointer-events: none;
       transition: all 0.25s ease;
       z-index: 99;
+      text-align: center;
+      max-width: 90%;
     }
 
     .toast.show {
@@ -463,7 +481,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Підвал */
     footer {
       text-align: center;
       font-size: 13px;
@@ -498,17 +515,17 @@
       </div>
     </div>
 
-    <!-- Блок автора -->
+    <!-- Hero Header -->
     <header class="hero-section">
       <div class="moon-phases-bar">🌑 🌒 🌓 🌕 🌗 🌘</div>
       <div class="avatar-ring">
         <img src="profile-banner.jpg" alt="@astro_jyoti" onerror="this.style.display='none'">
       </div>
-      <h1 data-i18n="title">Ведичний компас Джйотіш</h1>
-      <p class="subtitle" data-i18n="subtitle">Відкрий своє послання на сьогодні та розрахуй справжню сидеричну Лагну й Сур'я Раші</p>
+      <h1 data-i18n="title">Дізнайся свій справжній знак зодіаку по Джйотіш</h1>
+      <p class="subtitle" data-i18n="subtitle">Відкрий своє послання на сьогодні та розрахуй свій істинний ведичний знак зодіаку</p>
     </header>
 
-    <!-- Картка підказки на день -->
+    <!-- DAILY GUIDANCE CARD -->
     <section class="parchment-card">
       <span class="section-eyebrow" data-i18n="dailyEyebrow">Послання дня • Вара</span>
       <h2 class="section-title" data-i18n="dailyTitle">Підказка на сьогодні</h2>
@@ -525,16 +542,20 @@
         <div id="dailyQuote" class="daily-quote"></div>
         <div id="dailyPractice" class="daily-practice"></div>
         <div class="btn-row">
-          <button type="button" class="btn-dark" onclick="downloadDailyStory()" data-i18n="btnStory">Зберегти для Stories</button>
+          <button type="button" class="btn-dark" onclick="shareOrSaveStory()" data-i18n="btnStory">Зберегти для Stories</button>
           <button type="button" class="btn-outline" onclick="copyDailyText()" data-i18n="btnCopyDaily">Скопіювати текст</button>
+        </div>
+        <div id="storyPreviewWrap" class="story-preview-wrap">
+          <p data-i18n="previewHint">Затисни картинку пальцем → «Зберегти в Фото» (або поділись у Stories):</p>
+          <img id="storyPreviewImg" alt="Story card" />
         </div>
       </div>
     </section>
 
-    <!-- Калькулятор Джйотіш -->
+    <!-- JYOTISH CALCULATOR CARD -->
     <section class="parchment-card">
-      <span class="section-eyebrow" data-i18n="calcEyebrow">Сидеричний розрахунок • Лахірі</span>
-      <h2 class="section-title" data-i18n="calcTitle">Калькулятор Лагни та Сур'я Раші</h2>
+      <span class="section-eyebrow" data-i18n="calcEyebrow">Сидеричний розрахунок • Айянамша Лахірі</span>
+      <h2 class="section-title" data-i18n="calcTitle">Дізнайся свій справжній знак зодіаку по Джйотіш</h2>
 
       <form id="jyotishForm" onsubmit="calculateJyotish(event)">
         <div class="form-grid">
@@ -549,41 +570,51 @@
         </div>
 
         <div class="form-group">
-          <label for="citySelect" data-i18n="lblCity">Місто або часовий пояс народження</label>
+          <label for="citySelect" data-i18n="lblCity">Місто або країна народження</label>
           <select id="citySelect">
-            <option value="50.45,30.52,2">Київ / Україна (UTC+2 / +3)</option>
-            <option value="49.84,24.03,2">Львів (UTC+2 / +3)</option>
-            <option value="46.48,30.72,2">Одеса (UTC+2 / +3)</option>
-            <option value="50.00,36.23,2">Харків (UTC+2 / +3)</option>
-            <option value="48.46,35.04,2">Дніпро (UTC+2 / +3)</option>
-            <option value="52.23,21.01,1">Варшава / Польща (UTC+1 / +2)</option>
-            <option value="52.52,13.40,1">Берлін / Німеччина (UTC+1 / +2)</option>
-            <option value="51.51,-0.13,0">Лондон / Британія (UTC+0 / +1)</option>
-            <option value="-8.65,115.22,8">Балі / Денпасар (UTC+8)</option>
-            <option value="25.20,55.27,4">Дубай / ОАЕ (UTC+4)</option>
-            <option value="40.71,-74.01,-5">Нью-Йорк / США (UTC-5 / -4)</option>
-            <option value="34.05,-118.24,-8">Лос-Анджелес / США (UTC-8 / -7)</option>
+            <option value="50.45,30.52,Europe/Kyiv">Київ / Центральна Україна</option>
+            <option value="49.84,24.03,Europe/Kyiv">Львів / Західна Україна</option>
+            <option value="46.48,30.72,Europe/Kyiv">Одеса / Південь України</option>
+            <option value="50.00,36.23,Europe/Kyiv">Харків / Схід України</option>
+            <option value="48.46,35.04,Europe/Kyiv">Дніпро / Запоріжжя</option>
+            <option value="52.23,21.01,Europe/Warsaw">Варшава / Польща</option>
+            <option value="50.08,14.44,Europe/Prague">Прага / Чехія</option>
+            <option value="52.52,13.40,Europe/Berlin">Берлін / Німеччина</option>
+            <option value="48.21,16.37,Europe/Vienna">Відень / Австрія</option>
+            <option value="41.90,12.50,Europe/Rome">Рим / Італія</option>
+            <option value="40.42,-3.70,Europe/Madrid">Мадрид / Іспанія</option>
+            <option value="51.51,-0.13,Europe/London">Лондон / Велика Британія</option>
+            <option value="41.01,28.98,Europe/Istanbul">Стамбул / Туреччина</option>
+            <option value="41.72,44.83,Asia/Tbilisi">Тбілісі / Грузія</option>
+            <option value="25.20,55.27,Asia/Dubai">Дубай / ОАЕ</option>
+            <option value="-8.65,115.22,Asia/Makassar">Балі / Денпасар (Індонезія)</option>
+            <option value="28.61,77.21,Asia/Kolkata">Нью-Делі / Індія</option>
+            <option value="40.71,-74.01,America/New_York">Нью-Йорк / Схід США</option>
+            <option value="41.88,-87.63,America/Chicago">Чикаго / Центр США</option>
+            <option value="34.05,-118.24,America/Los_Angeles">Лос-Анджелес / Захід США</option>
+            <option value="-31.95,115.86,Australia/Perth">Перт / Західна Австралія</option>
+            <option value="-33.87,151.21,Australia/Sydney">Сідней / Східна Австралія</option>
           </select>
         </div>
 
-        <button type="submit" class="btn-dark" data-i18n="btnCalc">Розрахувати за Джйотіш</button>
+        <button type="submit" class="btn-dark" data-i18n="btnCalc">Дізнатися свій знак по Джйотіш</button>
       </form>
 
       <div id="calcResults" class="result-box">
         <div class="result-item">
-          <div class="result-label" data-i18n="resLagnaLabel">Лагна (Висхідний знак за Джйотіш)</div>
+          <div class="result-label" data-i18n="resLagnaLabel">Твій висхідний знак (Лагна по Джйотіш)</div>
           <div class="result-value" id="resLagna"></div>
           <div class="result-desc" id="resLagnaDesc"></div>
         </div>
 
         <div class="result-item">
-          <div class="result-label" data-i18n="resSunLabel">Сур'я Раші (Сонячний знак за Джйотіш)</div>
+          <div class="result-label" data-i18n="resSunLabel">Твій сонячний знак по Джйотіш</div>
           <div class="result-value" id="resSun"></div>
           <div class="result-desc" id="resSunDesc"></div>
         </div>
 
         <div class="result-item">
-          <div class="result-label" data-i18n="resWestLabel">Західний тропічний знак (для порівняння)</div>
+          <div class="result-label" data-i18n="resWestLabel">Звичний західний знак (для порівняння)</div>
           <div class="result-value" id="resWest" style="font-size: 19px;"></div>
         </div>
 
@@ -597,7 +628,6 @@
     </footer>
   </div>
 
-  <!-- Полотно для генерації картинки 9:16 у Stories -->
   <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
   <div id="toast" class="toast"></div>
 
@@ -606,11 +636,10 @@
     let currentDailyTip = null;
     let lastCalcSummary = '';
 
-    // Словник інтерфейсу (UA / EN)
     const i18n = {
       uk: {
-        title: "Ведичний компас Джйотіш",
-        subtitle: "Відкрий своє послання на сьогодні та розрахуй справжню сидеричну Лагну й Сур'я Раші",
+        title: "Дізнайся свій справжній знак зодіаку по Джйотіш",
+        subtitle: "Відкрий своє послання на сьогодні та розрахуй свій істинний ведичний знак зодіаку",
         dailyEyebrow: "Послання дня • Вара",
         dailyTitle: "Підказка на сьогодні",
         coverTitle: "Відкрити свою картку дня",
@@ -618,23 +647,24 @@
         coverBtn: "Отримати підказку",
         btnStory: "Зберегти для Stories",
         btnCopyDaily: "Скопіювати текст",
+        previewHint: "Затисни картинку пальцем → «Зберегти в Фото» (або поділись у Stories):",
         calcEyebrow: "Сидеричний розрахунок • Айянамша Лахірі",
-        calcTitle: "Калькулятор Лагни та Сур'я Раші",
+        calcTitle: "Дізнайся свій справжній знак зодіаку по Джйотіш",
         lblDate: "Дата народження",
         lblTime: "Час народження",
-        lblCity: "Місто або часовий пояс народження",
-        btnCalc: "Розрахувати за Джйотіш",
-        resLagnaLabel: "Лагна (Висхідний знак за Джйотіш)",
-        resSunLabel: "Сур'я Раші (Сонячний знак за Джйотіш)",
-        resWestLabel: "Західний тропічний знак (для порівняння)",
+        lblCity: "Місто або країна народження",
+        btnCalc: "Дізнатися свій знак по Джйотіш",
+        resLagnaLabel: "Твій висхідний знак (Лагна по Джйотіш)",
+        resSunLabel: "Твій сонячний знак по Джйотіш",
+        resWestLabel: "Звичний західний знак (для порівняння)",
         btnCopyCalc: "Скопіювати результат для Instagram",
         footerText: "Створено з любов'ю до ведичних знань •",
         toastCopied: "Скопійовано! Можна вставляти в Instagram ✨",
-        toastStory: "Картку для Stories збережено в галерею ✨"
+        toastStory: "Картку підготовлено! Обери «Зберегти зображення» ✨"
       },
       en: {
-        title: "Vedic Jyotish Compass",
-        subtitle: "Reveal your daily guidance and calculate your true sidereal Lagna & Surya Rashi",
+        title: "Discover Your True Zodiac Sign in Jyotish",
+        subtitle: "Reveal your daily guidance and calculate your true Vedic zodiac sign",
         dailyEyebrow: "Daily Guidance • Vara",
         dailyTitle: "Your Message for Today",
         coverTitle: "Reveal Your Daily Card",
@@ -642,23 +672,23 @@
         coverBtn: "Reveal Guidance",
         btnStory: "Save for Stories",
         btnCopyDaily: "Copy Text",
+        previewHint: "Press and hold the image → Save to Photos (or share to Stories):",
         calcEyebrow: "Sidereal Calculation • Lahiri Ayanamsa",
-        calcTitle: "Lagna & Surya Rashi Calculator",
+        calcTitle: "Discover Your True Zodiac Sign in Jyotish",
         lblDate: "Date of Birth",
         lblTime: "Time of Birth",
-        lblCity: "Birth City / Timezone",
-        btnCalc: "Calculate in Jyotish",
-        resLagnaLabel: "Lagna (Vedic Rising Sign)",
-        resSunLabel: "Surya Rashi (Vedic Sun Sign)",
+        lblCity: "Birth City / Country",
+        btnCalc: "Discover My Jyotish Sign",
+        resLagnaLabel: "Your Rising Sign (Vedic Lagna)",
+        resSunLabel: "Your Vedic Sun Sign",
         resWestLabel: "Western Tropical Sign (for comparison)",
         btnCopyCalc: "Copy Result for Instagram",
         footerText: "Crafted with love for Vedic wisdom •",
         toastCopied: "Copied! Ready to paste in Instagram ✨",
-        toastStory: "Story card saved to your device ✨"
+        toastStory: "Card ready! Tap Save Image ✨"
       }
     };
 
-    // База з 35 ведичних підказок дня (по 5 на кожен день тижня / Вару)
     const dailyDatabase = {
       0: {
         planet: { uk: "Неділя • День Сур'ї (Сонця)", en: "Sunday • Day of Surya (Sun)" },
@@ -913,33 +943,29 @@
     }
 
     function initDailyTip() {
-      try {
-        const now = new Date();
-        const dayOfWeek = now.getDay();
-        const dayData = dailyDatabase[dayOfWeek];
-        const todayKey = getTodayKey();
-        const storageKey = `astro_jyoti_tip_${todayKey}`;
+      const now = new Date();
+      const dayOfWeek = now.getDay();
+      const dayData = dailyDatabase[dayOfWeek];
+      const todayKey = getTodayKey();
+      const storageKey = `astro_jyoti_tip_${todayKey}`;
 
-        let tipIndex = localStorage.getItem(storageKey);
-        if (tipIndex === null) {
-          tipIndex = Math.floor(Math.random() * dayData.tips.length);
-          localStorage.setItem(storageKey, tipIndex);
-        }
+      let tipIndex = localStorage.getItem(storageKey);
+      if (tipIndex === null) {
+        tipIndex = Math.floor(Math.random() * dayData.tips.length);
+        localStorage.setItem(storageKey, tipIndex);
+      }
 
-        currentDailyTip = {
-          planet: dayData.planet,
-          tip: dayData.tips[Number(tipIndex)],
-          dateStr: todayKey
-        };
+      currentDailyTip = {
+        planet: dayData.planet,
+        tip: dayData.tips[Number(tipIndex)],
+        dateStr: todayKey
+      };
 
-        renderDailyTipText();
+      renderDailyTipText();
 
-        if (localStorage.getItem(`astro_jyoti_opened_${todayKey}`) === '1') {
-          document.getElementById('dailyCover').style.display = 'none';
-          document.getElementById('dailyReveal').classList.add('open');
-        }
-      } catch (err) {
-        console.error('Daily tip initialization error:', err);
+      if (localStorage.getItem(`astro_jyoti_opened_${todayKey}`) === '1') {
+        document.getElementById('dailyCover').style.display = 'none';
+        document.getElementById('dailyReveal').classList.add('open');
       }
     }
 
@@ -951,9 +977,7 @@
     }
 
     function revealDailyCard() {
-      try {
-        localStorage.setItem(`astro_jyoti_opened_${getTodayKey()}`, '1');
-      } catch (e) {}
+      localStorage.setItem(`astro_jyoti_opened_${getTodayKey()}`, '1');
       document.getElementById('dailyCover').style.display = 'none';
       document.getElementById('dailyReveal').classList.add('open');
     }
@@ -962,40 +986,21 @@
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
-    function copyTextSafe(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(i18n[currentLang].toastCopied);
-        }).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const area = document.createElement('textarea');
-      area.value = text;
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
-      try {
-        document.execCommand('copy');
-        showToast(i18n[currentLang].toastCopied);
-      } catch (err) {
-        console.error('Copy failed', err);
-      }
-      document.body.removeChild(area);
+      setTimeout(() => toast.classList.remove('show'), 3200);
     }
 
     function copyDailyText() {
       if (!currentDailyTip) return;
-      const text = `${currentDailyTip.planet[currentLang]}\n\n«${currentDailyTip.tip[currentLang]}»\n\n${currentDailyTip.tip[`practice_${currentLang}`]}\n\n— @astro_jyoti`;
-      copyTextSafe(text);
+      const text = `${currentDailyTip.planet[currentLang]}
+
+«${currentDailyTip.tip[currentLang]}»
+
+${currentDailyTip.tip[`practice_${currentLang}`]}
+
+— @astro_jyoti`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(i18n[currentLang].toastCopied);
+      });
     }
 
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -1027,13 +1032,11 @@
       ctx.closePath();
     }
 
-    function downloadDailyStory() {
-      if (!currentDailyTip) return;
+    function buildStoryCanvas() {
       const canvas = document.getElementById('storyCanvas');
       const ctx = canvas.getContext('2d');
       const W = 1080, H = 1920;
 
-      // Глибокий графітово-оливковий фон
       const grad = ctx.createRadialGradient(W/2, 260, 80, W/2, H/2, 1200);
       grad.addColorStop(0, '#31342C');
       grad.addColorStop(0.55, '#222420');
@@ -1041,7 +1044,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Небесні орбіти
       ctx.strokeStyle = 'rgba(200, 176, 121, 0.16)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1054,18 +1056,15 @@
 
       ctx.textAlign = 'center';
 
-      // Фази Місяця та зірочки зверху
       ctx.fillStyle = '#C8B079';
       ctx.font = '32px serif';
       ctx.fillText('✦   🌑  🌒  🌓  🌕  🌗  🌘   ✦', W / 2, 195);
 
-      // Заголовок
       ctx.fillStyle = '#EAE5DC';
       ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
       const headerLabel = currentLang === 'uk' ? 'ПІДКАЗКА ДНЯ • ДЖЙОТІШ' : 'DAILY GUIDANCE • JYOTISH';
       ctx.fillText(headerLabel, W / 2, 275);
 
-      // Дата
       const now = new Date();
       const dateFormatted = now.toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-US', {
         day: 'numeric', month: 'long', year: 'numeric'
@@ -1074,7 +1073,6 @@
       ctx.font = '400 26px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(dateFormatted, W / 2, 325);
 
-      // Пергаментна картка всередині
       roundRect(ctx, 86, 405, W - 172, 1140, 46);
       ctx.fillStyle = '#EAE5DC';
       ctx.fill();
@@ -1082,7 +1080,6 @@
       ctx.lineWidth = 2.5;
       ctx.stroke();
 
-      // Темна плашка планети дня
       roundRect(ctx, W/2 - 270, 475, 540, 58, 29);
       ctx.fillStyle = '#252722';
       ctx.fill();
@@ -1091,13 +1088,11 @@
       ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(currentDailyTip.planet[currentLang], W / 2, 513);
 
-      // Головна цитата
       ctx.fillStyle = '#252722';
       ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
       const quoteText = `«${currentDailyTip.tip[currentLang]}»`;
       let nextY = wrapCanvasText(ctx, quoteText, W / 2, 660, 790, 76);
 
-      // Золотий розділювач
       nextY += 45;
       ctx.beginPath();
       ctx.moveTo(W / 2 - 110, nextY);
@@ -1106,13 +1101,11 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Текст практики дня
       nextY += 75;
       ctx.fillStyle = '#5C5E56';
       ctx.font = '400 33px "Plus Jakarta Sans", sans-serif';
       wrapCanvasText(ctx, currentDailyTip.tip[`practice_${currentLang}`], W / 2, nextY, 770, 48);
 
-      // Підпис бренду внизу
       ctx.fillStyle = '#C8B079';
       ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
       ctx.fillText('✦ @astro_jyoti ✦', W / 2, 1675);
@@ -1122,14 +1115,48 @@
       const cta = currentLang === 'uk' ? 'Відкрий свою картку дня за посиланням у профілі' : 'Reveal your daily card via the link in bio';
       ctx.fillText(cta, W / 2, 1725);
 
+      return canvas;
+    }
+
+    async function shareOrSaveStory() {
+      if (!currentDailyTip) return;
+      const canvas = buildStoryCanvas();
+      const dataUrl = canvas.toDataURL('image/png');
+
+      // Show visual preview image so user can ALWAYS long-press -> Save to Photos in Instagram/Safari
+      const previewWrap = document.getElementById('storyPreviewWrap');
+      const previewImg = document.getElementById('storyPreviewImg');
+      previewImg.src = dataUrl;
+      previewWrap.classList.add('visible');
+
+      // Try native mobile Share Sheet (lets user tap "Save Image" or "Instagram Stories" directly)
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], `astro-jyoti-day-${currentDailyTip.dateStr}.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: '@astro_jyoti'
+          });
+          showToast(i18n[currentLang].toastStory);
+          return;
+        }
+      } catch (err) {
+        // Fallback to standard download + visible preview below
+      }
+
       const link = document.createElement('a');
       link.download = `astro-jyoti-day-${currentDailyTip.dateStr}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
       showToast(i18n[currentLang].toastStory);
     }
 
-    // Сидеричний калькулятор Джйотіш (Айянамша Лахірі)
+    // --- ACCURATE SIDEREAL JYOTISH CALCULATOR WITH AUTOMATIC DST ---
     const signs = [
       { uk: "Меша (Овен)", en: "Mesha (Aries)", desc_uk: "Вогонь ініціативи, першопрохідництва, сміливості та прямої дії.", desc_en: "Fire of initiative, pioneering spirit, courage, and direct action." },
       { uk: "Врішабха (Телець)", en: "Vrishabha (Taurus)", desc_uk: "Земна стабільність, естетика, чуттєвість, глибокі цінності та ресурсність.", desc_en: "Earthly stability, aesthetics, sensuality, deep values, and resourcefulness." },
@@ -1149,41 +1176,80 @@
       return ((deg % 360) + 360) % 360;
     }
 
+    // Exact UTC Julian Day for a local date/time in an IANA timezone (handles historical DST automatically)
+    function localToJulianDay(year, month, day, hour, minute, timeZone) {
+      const approxUtc = Date.UTC(year, month - 1, day, hour, minute, 0);
+      try {
+        const dtf = new Intl.DateTimeFormat('en-US', {
+          timeZone,
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: false
+        });
+        const parts = dtf.formatToParts(new Date(approxUtc));
+        const map = {};
+        parts.forEach(p => { map[p.type] = p.value; });
+        const tzHour = map.hour === '24' ? 0 : Number(map.hour);
+        const asUtc = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), tzHour, Number(map.minute), Number(map.second));
+        const offsetMs = asUtc - approxUtc;
+        const trueUtcMs = approxUtc - offsetMs;
+        return trueUtcMs / 86400000 + 2440587.5;
+      } catch (e) {
+        return approxUtc / 86400000 + 2440587.5;
+      }
+    }
+
     function calculateJyotish(e) {
       e.preventDefault();
       const dateVal = document.getElementById('birthDate').value;
       const timeVal = document.getElementById('birthTime').value;
-      const [lat, lon, tz] = document.getElementById('citySelect').value.split(',').map(Number);
+      const [latStr, lonStr, tzName] = document.getElementById('citySelect').value.split(',');
+      const lat = parseFloat(latStr);
+      const lon = parseFloat(lonStr);
 
       if (!dateVal || !timeVal) return;
 
       const [year, month, day] = dateVal.split('-').map(Number);
       const [hour, minute] = timeVal.split(':').map(Number);
 
-      const utHour = hour + minute / 60 - tz;
-      const jd = Date.UTC(year, month - 1, day, 0, 0, 0) / 86400000 + 2440587.5 + utHour / 24;
+      const jd = localToJulianDay(year, month, day, hour, minute, tzName);
       const T = (jd - 2451545.0) / 36525.0;
 
+      // Tropical Sun Longitude (Meeus)
       const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
       const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
       const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
               + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
               + 0.000289 * Math.sin(3 * M);
-      const tropSun = norm360(L0 + C);
+      const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+      const tropSun = norm360(L0 + C - 0.00569 - 0.00478 * Math.sin(omega));
 
-      const yearsSince2000 = (jd - 2451545.0) / 365.25;
-      const ayanamsa = 23.853 + 0.013969 * yearsSince2000;
+      // Lahiri Ayanamsa (Chitrapaksha)
+      const ayanamsa = 23.853056 + 1.396971 * T + 0.000308 * T * T;
       const sidSun = norm360(tropSun - ayanamsa);
 
-      const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
-      const lst = norm360(gmst + lon) * Math.PI / 180;
+      // Greenwich Mean & Apparent Sidereal Time
+      const gmst = norm360(
+        280.46061837 +
+        360.98564736629 * (jd - 2451545.0) +
+        0.000387933 * T * T -
+        (T * T * T) / 38710000
+      );
+      const eps0 = 23.43929111 - (46.8150 * T + 0.00059 * T * T - 0.001813 * T * T * T) / 3600;
+      const eps = (eps0 + 0.00256 * Math.cos(omega)) * Math.PI / 180;
+      const nutationLon = -0.00478 * Math.sin(omega);
+      const gast = norm360(gmst + nutationLon * Math.cos(eps));
 
-      const eps = (23.439291 - 0.0130042 * T) * Math.PI / 180;
+      // Local Sidereal Time (RAMC) in radians
+      const ramc = norm360(gast + lon) * Math.PI / 180;
       const phi = lat * Math.PI / 180;
 
-      const y = -Math.cos(lst);
-      const x = Math.sin(lst) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps);
+      // Exact Spherical Astronomy Formula for Ascendant (Lagna)
+      const y = Math.cos(ramc);
+      const x = -(Math.sin(ramc) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps));
       const tropAsc = norm360(Math.atan2(y, x) * 180 / Math.PI);
+
+      // Sidereal Ascendant (Lagna)
       const sidAsc = norm360(tropAsc - ayanamsa);
 
       const lagnaIdx = Math.floor(sidAsc / 30);
@@ -1197,15 +1263,21 @@
       document.getElementById('resWest').textContent = signs[westIdx][currentLang];
 
       lastCalcSummary = currentLang === 'uk'
-        ? `Моя карта за Джйотіш (@astro_jyoti):\n✨ Лагна: ${signs[lagnaIdx].uk}\n☀️ Сур'я Раші: ${signs[sunIdx].uk}`
-        : `My Vedic Jyotish Chart (@astro_jyoti):\n✨ Lagna: ${signs[lagnaIdx].en}\n☀️ Surya Rashi: ${signs[sunIdx].en}`;
+        ? `Мій справжній знак зодіаку по Джйотіш (@astro_jyoti):
+✨ Висхідний знак (Лагна): ${signs[lagnaIdx].uk}
+☀️ Сонячний знак: ${signs[sunIdx].uk}`
+        : `My True Zodiac Sign in Jyotish (@astro_jyoti):
+✨ Rising Sign (Lagna): ${signs[lagnaIdx].en}
+☀️ Vedic Sun Sign: ${signs[sunIdx].en}`;
 
       document.getElementById('calcResults').classList.add('visible');
     }
 
     function copyCalcResult() {
       if (!lastCalcSummary) return;
-      copyTextSafe(lastCalcSummary);
+      navigator.clipboard.writeText(lastCalcSummary).then(() => {
+        showToast(i18n[currentLang].toastCopied);
+      });
     }
 
     function setLang(lang) {
@@ -1225,7 +1297,7 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', initDailyTip);
+    initDailyTip();
   </script>
 </body>
 </html>
