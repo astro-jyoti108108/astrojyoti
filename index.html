@@ -552,6 +552,8 @@
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(169, 143, 84, 0.28);
       transition: transform 0.15s ease, filter 0.2s ease;
+      text-decoration: none;
+      text-align: center;
     }
 
     .btn-gold:hover {
@@ -571,6 +573,9 @@
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
     }
 
     .btn-dark:hover {
@@ -595,6 +600,9 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
     }
 
     .btn-outline:hover {
@@ -683,6 +691,277 @@
       color: var(--ink-muted);
     }
 
+
+    .lagna-guide-box {
+      background: linear-gradient(155deg, #272924 0%, #1E201C 100%);
+      color: var(--parchment);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+    .lagna-guide-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .lagna-guide-text {
+      font-size: 13.5px;
+      color: #DFD9CE;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .lagna-guide-text:last-child {
+      margin-bottom: 0;
+    }
+    .lagna-guide-example {
+      background: rgba(200, 176, 121, 0.12);
+      border-left: 2.5px solid var(--gold);
+      padding: 9px 12px;
+      border-radius: 0 12px 12px 0;
+      font-size: 13px;
+      color: var(--parchment);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    /* Post-description Featured Offers right under Calculator */
+    .calc-offers-wrap {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed #CFC8BA;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .calc-offers-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 2px;
+    }
+    .calc-offer-card {
+      background: #F5F2EB;
+      border: 1.5px solid var(--gold-deep);
+      border-radius: 18px;
+      padding: 16px 16px;
+    }
+    .calc-offer-card.dark-accent {
+      background: linear-gradient(155deg, #272924 0%, #1E201C 100%);
+      color: var(--parchment);
+      border: 1.5px solid var(--gold);
+    }
+    .calc-offer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .calc-offer-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(200, 176, 121, 0.22);
+      color: var(--gold-deep);
+    }
+    .calc-offer-card.dark-accent .calc-offer-tag {
+      background: rgba(200, 176, 121, 0.16);
+      color: var(--gold);
+    }
+    .calc-offer-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+    .calc-offer-card.dark-accent .calc-offer-price {
+      color: var(--gold);
+    }
+    .calc-offer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
+    }
+    .calc-offer-card.dark-accent .calc-offer-title {
+      color: var(--parchment);
+    }
+    .calc-offer-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .calc-offer-card.dark-accent .calc-offer-desc {
+      color: #C7C2B8;
+    }
+
+    /* PRODUCTS & SERVICES SHOWCASE */
+    .product-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .product-tab {
+      background: #F5F2EB;
+      border: 1px solid #CFC8BA;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .product-tab:hover, .product-tab.active {
+      background: var(--ink-dark);
+      color: var(--gold);
+      border-color: var(--ink-dark);
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .product-item {
+      background: #F5F2EB;
+      border: 1px solid #D8D1C3;
+      border-radius: 20px;
+      padding: 18px 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-item:hover {
+      border-color: var(--gold-deep);
+      transform: translateY(-2px);
+    }
+
+    .product-item.featured {
+      background: linear-gradient(155deg, #272924 0%, #1E201C 100%);
+      color: var(--parchment);
+      border: 1.5px solid var(--gold);
+    }
+
+    .product-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .product-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(200, 176, 121, 0.22);
+      color: var(--gold-deep);
+      border: 1px solid rgba(169, 143, 84, 0.35);
+    }
+
+    .product-item.featured .product-badge {
+      background: rgba(200, 176, 121, 0.16);
+      color: var(--gold);
+      border-color: rgba(200, 176, 121, 0.45);
+    }
+
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .product-item.featured .product-price {
+      color: var(--gold);
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
+    }
+
+    .product-item.featured .product-title {
+      color: var(--parchment);
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .product-item.featured .product-desc {
+      color: #C7C2B8;
+    }
+
+    .product-points {
+      list-style: none;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .product-points li {
+      font-size: 12.5px;
+      color: var(--ink-dark);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.4;
+    }
+
+    .product-points li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: var(--gold-deep);
+      font-size: 10px;
+      top: 1px;
+    }
+
+    .product-item.featured .product-points li {
+      color: var(--parchment-soft);
+    }
+
+    .product-item.featured .product-points li::before {
+      color: var(--gold);
+    }
+
+    .product-cta-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -721,6 +1000,14 @@
       color: var(--gold);
       text-decoration: none;
       font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     @keyframes fadeUp {
@@ -936,11 +1223,72 @@
           <div class="result-value" id="resWest" style="font-size: 19px;"></div>
         </div>
 
-        <button type="button" class="btn-outline" style="width: 100%; margin-top: 6px;" onclick="copyCalcResult()" data-i18n="btnCopyCalc">Скопіювати результат для Instagram</button>
+        <!-- Short Guide: Why Rising Sign (Lagna) is deeper & more important than Sun Sign -->
+        <div class="lagna-guide-box">
+          <div class="lagna-guide-title" data-i18n="lagnaGuideTitle">✦ Чому висхідний знак (Лагна) важливіший за сонячний?</div>
+          <div class="lagna-guide-example" id="lagnaDynamicExample"></div>
+          <p class="lagna-guide-text" data-i18n="lagnaGuideP1">
+            У ведичній астрології Джйотіш саме висхідний знак (Лагна) розкриває природу людини найглибше. Це твоя внутрішня структура, фундамент особистості, вектор життєвого шляху, тіло та спосіб, у який ти взаємодієш зі світом.
+          </p>
+          <p class="lagna-guide-text" data-i18n="lagnaGuideP2">
+            Сонячний знак — важливий, але він працює вже як додатковий шар (прояв его та соціальної ролі). Тому знати свій справжній знак по Джйотіш — це побачити свою справжню базу без спотворень.
+          </p>
+        </div>
+
+        <button type="button" class="btn-outline" style="width: 100%; margin-top: 2px;" onclick="copyCalcResult()" data-i18n="btnCopyCalc">Скопіювати результат для Instagram</button>
+
+        <!-- Post-description Offers: Author PDF Guide (499 грн) & 1-Question Reading (1000 грн) -->
+        <div class="calc-offers-wrap">
+          <div class="calc-offers-heading" data-i18n="offersHeading">Що далі? Глибоке занурення у твою карту</div>
+
+          <div class="calc-offer-card dark-accent">
+            <div class="calc-offer-header">
+              <span class="calc-offer-tag" data-i18n="offerGuideTag">Авторська PDF-методичка</span>
+              <span class="calc-offer-price" data-i18n="offerGuidePrice">499 грн</span>
+            </div>
+            <div class="calc-offer-title" data-i18n="offerGuideTitle">Код твоєї душі: Покликання, Знак Місяця та Таланти минулого життя</div>
+            <p class="calc-offer-desc" data-i18n="offerGuideDesc">
+              Авторська методичка, яка допоможе зрозуміти твоє справжнє покликання, детальніше розкриє твій знак зодіаку по Джйотіш, підсвідомість (знак Місяця — Чандру) та вроджені таланти з минулого життя.
+            </p>
+            <button type="button" class="btn-gold" onclick="inquireOffer('guide-499')" data-i18n="offerGuideBtn">Отримати доступ за 499 грн →</button>
+          </div>
+
+          <div class="calc-offer-card">
+            <div class="calc-offer-header">
+              <span class="calc-offer-tag" data-i18n="offerQTag">Індивідуальний розбір</span>
+              <span class="calc-offer-price" data-i18n="offerQPrice">1000 грн</span>
+            </div>
+            <div class="calc-offer-title" data-i18n="offerQTitle">Розбір одного питання по натальній карті Джйотіш</div>
+            <p class="calc-offer-desc" data-i18n="offerQDesc">
+              Точковий глибокий розбір одного твого актуального запиту (стосунки, фінанси, реалізація, вибір або переїзд) з опорою на твою карту, поточні періоди та рекомендації.
+            </p>
+            <button type="button" class="btn-dark" onclick="inquireOffer('question-1000')" data-i18n="offerQBtn">Замовити розбір питання за 1000 грн →</button>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 4. AUTHOR PRODUCTS & CONSULTATIONS SUITE -->
+    <section class="parchment-card" id="productsSection">
+      <span class="section-eyebrow" data-i18n="prodEyebrow">Авторські продукти • @astro_jyoti</span>
+      <h2 class="section-title" data-i18n="prodTitle">Консультації, курси та методички</h2>
+      <p class="section-desc" data-i18n="prodDesc">Обери формат глибокого занурення у твою натальну карту Джйотіш, планетарні періоди та гармонізацію енергії.</p>
+
+      <div class="product-tabs">
+        <button type="button" class="product-tab active" onclick="filterProducts('all', this)" data-i18n="tabAll">Усі продукти</button>
+        <button type="button" class="product-tab" onclick="filterProducts('consult', this)" data-i18n="tabConsult">Консультації</button>
+        <button type="button" class="product-tab" onclick="filterProducts('course', this)" data-i18n="tabCourses">Курси та коло</button>
+        <button type="button" class="product-tab" onclick="filterProducts('guide', this)" data-i18n="tabGuides">PDF-методички</button>
+      </div>
+
+      <div class="products-list" id="productsList"></div>
+    </section>
+
     <footer>
+      <div class="footer-links">
+        <a href="https://instagram.com/astro_jyoti" target="_blank">✦ Instagram @astro_jyoti</a>
+        <a href="https://youtube.com/@astro_jyoti" target="_blank">✦ YouTube</a>
+      </div>
       <span data-i18n="footerText">Створено з любов'ю до ведичних знань •</span>
       <a href="https://instagram.com/astro_jyoti" target="_blank">@astro_jyoti</a>
     </footer>
@@ -955,6 +1303,7 @@
     let currentOracleDraw = null;
     let selectedTopicObj = null;
     let lastCalcSummary = '';
+    let currentProductFilter = 'all';
 
     const i18n = {
       uk: {
@@ -996,9 +1345,31 @@
         resSunLabel: "Твій сонячний знак по Джйотіш",
         resWestLabel: "Звичний західний знак (для порівняння)",
         btnCopyCalc: "Скопіювати результат для Instagram",
+        prodEyebrow: "Авторські продукти • @astro_jyoti",
+        prodTitle: "Консультації, курси та методички",
+        prodDesc: "Обери формат глибокого занурення у твою натальну карту Джйотіш, планетарні періоди та гармонізацію енергії.",
+        tabAll: "Усі продукти",
+        tabConsult: "Консультації",
+        tabCourses: "Курси та коло",
+        tabGuides: "PDF-методички",
         footerText: "Створено з любов'ю до ведичних знань •",
         toastCopied: "Скопійовано! Можна вставляти в Instagram ✨",
-        toastStory: "Картку підготовлено! Обери «Зберегти зображення» ✨"
+        toastStory: "Картку підготовлено! Обери «Зберегти зображення» ✨",
+        toastProductCopied: "Запит на продукт скопійовано! Відкриваю Direct @astro_jyoti ✨",
+        lagnaGuideTitle: "✦ Чому висхідний знак (Лагна) важливіший за сонячний?",
+        lagnaGuideP1: "У ведичній астрології Джйотіш саме висхідний знак (Лагна) розкриває природу людини найглибше. Це твоя внутрішня структура, фундамент особистості, вектор життєвого шляху, тіло та спосіб, у який ти взаємодієш зі світом.",
+        lagnaGuideP2: "Сонячний знак — важливий, але він працює вже як додатковий шар (прояв его та соціальної ролі). Тому знати свій справжній знак по Джйотіш — це побачити свою справжню базу без спотворень.",
+        offersHeading: "Що далі? Глибоке занурення у твою карту",
+        offerGuideTag: "Авторська PDF-методичка",
+        offerGuidePrice: "499 грн",
+        offerGuideTitle: "Код твоєї душі: Покликання, Знак Місяця та Таланти минулого життя",
+        offerGuideDesc: "Авторська методичка, яка допоможе зрозуміти твоє справжнє покликання, детальніше розкриє твій знак зодіаку по Джйотіш, підсвідомість (знак Місяця — Чандру) та вроджені таланти з минулого життя.",
+        offerGuideBtn: "Отримати доступ за 499 грн →",
+        offerQTag: "Індивідуальний розбір",
+        offerQPrice: "1000 грн",
+        offerQTitle: "Розбір одного питання по натальній карті Джйотіш",
+        offerQDesc: "Точковий глибокий розбір одного твого актуального запиту (стосунки, фінанси, реалізація, вибір або переїзд) з опорою на твою карту, поточні періоди та рекомендації.",
+        offerQBtn: "Замовити розбір питання за 1000 грн →"
       },
       en: {
         title: "Discover Your True Zodiac Sign in Jyotish",
@@ -1039,11 +1410,390 @@
         resSunLabel: "Your Vedic Sun Sign",
         resWestLabel: "Western Tropical Sign (for comparison)",
         btnCopyCalc: "Copy Result for Instagram",
+        prodEyebrow: "Signature Offerings • @astro_jyoti",
+        prodTitle: "Readings, Courses & PDF Guides",
+        prodDesc: "Choose a format for deep exploration of your Vedic birth chart, planetary periods, and energetic alignment.",
+        tabAll: "All Offerings",
+        tabConsult: "Readings",
+        tabCourses: "Courses & Circle",
+        tabGuides: "PDF Guides",
         footerText: "Crafted with love for Vedic wisdom •",
         toastCopied: "Copied! Ready to paste in Instagram ✨",
-        toastStory: "Card ready! Tap Save Image ✨"
+        toastStory: "Card ready! Tap Save Image ✨",
+        toastProductCopied: "Inquiry copied! Opening @astro_jyoti Direct ✨",
+        lagnaGuideTitle: "✦ Why is the Rising Sign (Lagna) more important than the Sun Sign?",
+        lagnaGuideP1: "In Vedic astrology (Jyotish), your Rising Sign (Lagna) reveals your nature at the deepest level. It is your core structure, foundation, life direction, body, and how you meet the world.",
+        lagnaGuideP2: "The Sun Sign acts as a secondary layer—showing ego expression and social role. Knowing your true Jyotish Rising Sign lets you see your authentic foundation clearly.",
+        offersHeading: "What's Next? Dive Deeper Into Your Chart",
+        offerGuideTag: "Author's PDF Guide",
+        offerGuidePrice: "499 UAH",
+        offerGuideTitle: "Soul Code: Vocation, Moon Sign & Past-Life Talents",
+        offerGuideDesc: "An author's guide to help you discover your true calling, explore your Jyotish sign in detail, understand your subconscious (Moon sign / Chandra), and unlock innate talents from past lives.",
+        offerGuideBtn: "Get Access for 499 UAH →",
+        offerQTag: "Personal Reading",
+        offerQPrice: "1000 UAH",
+        offerQTitle: "One-Question Jyotish Birth Chart Reading",
+        offerQDesc: "A focused, in-depth analysis of one pressing question (love, finances, career path, relocation, or a key choice) based on your birth chart and active planetary periods.",
+        offerQBtn: "Book 1-Question Reading (1000 UAH) →"
       }
     };
+
+    // --- COMPLETE AUTHOR PRODUCTS SUITE ---
+    const productsData = [
+      {
+        id: "guide-soul-code",
+        category: "guide",
+        featured: true,
+        badge_uk: "PDF-методичка • Доступ одразу",
+        badge_en: "PDF Guide • Instant Access",
+        price_uk: "499 грн",
+        price_en: "499 UAH",
+        title_uk: "Авторська методичка: Покликання, Знак Місяця та Таланти минулого життя",
+        title_en: "Author's PDF Guide: Vocation, Moon Sign & Past-Life Talents",
+        desc_uk: "Дозволяє зрозуміти своє покликання, детальніше розкаже про твій знак зодіаку по Джйотіш, підсвідомість (знак Місяця) і таланти з минулого життя.",
+        desc_en: "Helps you understand your true calling, explores your Jyotish zodiac sign in detail, reveals your subconscious (Moon sign), and uncovers past-life talents.",
+        points_uk: [
+          "Детальний розбір твого висхідного знаку (Лагни) та життєвого покликання",
+          "Глибоке розуміння підсвідомості та емоційної природи через знак Місяця",
+          "Підказки про вроджені здібності та досвід душі з минулого життя"
+        ],
+        points_en: [
+          "Detailed breakdown of your Rising Sign (Lagna) and soul calling",
+          "Deep insight into your subconscious and emotional nature via your Moon sign",
+          "Clues to innate gifts and soul mastery carried from past lives"
+        ],
+        cta_uk: "Отримати методичку за 499 грн",
+        cta_en: "Get PDF Guide (499 UAH)"
+      },
+      {
+        id: "one-question-reading",
+        category: "consult",
+        featured: true,
+        badge_uk: "Швидкий формат • 1 запит",
+        badge_en: "Focused Format • 1 Question",
+        price_uk: "1000 грн",
+        price_en: "1000 UAH",
+        title_uk: "Розбір одного питання по натальній карті Джйотіш",
+        title_en: "One-Question Jyotish Birth Chart Reading",
+        desc_uk: "Персональна відповідь на один твій найважливіший запит зараз із аналізом відповідних домів, планет та поточних планетарних періодів.",
+        desc_en: "Personal answer to your single most important question right now, analyzing the relevant houses, planets, and active planetary periods.",
+        points_uk: [
+          "Розбір конкретної ситуації: кохання, фінанси, робота, переїзд чи вибір",
+          "Погляд на причини ситуації та сприятливий час для дій по Джйотіш",
+          "Чіткі практичні рекомендації саме під твою натальну карту"
+        ],
+        points_en: [
+          "Analysis of your specific situation: love, money, career, relocation, or choice",
+          "Insight into root dynamics and auspicious timing in Jyotish",
+          "Clear, actionable recommendations tailored to your birth chart"
+        ],
+        cta_uk: "Замовити розбір за 1000 грн",
+        cta_en: "Book Reading (1000 UAH)"
+      },
+      {
+        id: "natal-reading",
+        category: "consult",
+        featured: true,
+        badge_uk: "Флагман • Індивідуально",
+        badge_en: "Signature • 1-on-1",
+        price_uk: "Запис у Direct",
+        price_en: "Book via DM",
+        title_uk: "Повний розбір натальної карти по Джйотіш",
+        title_en: "Full Vedic Natal Chart Reading (Jyotish)",
+        desc_uk: "Глибокий персональний аналіз твоєї долі, талантів, призначення (Дхарми), фінансів, стосунків і поточних періодів Вімшоттарі Даша.",
+        desc_en: "In-depth personal analysis of your destiny, soul gifts, Dharma, finances, relationships, and active Vimshottari Dasha periods.",
+        points_uk: [
+          "Лагна, Місяць, Сонце, положення всіх 9 Грах у домах та накшатрах",
+          "Пурва-пунья, кармічні завдання Раху–Кету та фінансовий потенціал",
+          "Індивідуальні упайї: камені, ресурсні аромати, практики та рекомендації"
+        ],
+        points_en: [
+          "Lagna, Moon, Sun, and all 9 Grahas across Bhavas & Nakshatras",
+          "Purva Punya, Rahu–Ketu karmic axis, and wealth & career potential",
+          "Personalized Upayas: gemstones, botanical aromas & daily alignment"
+        ],
+        cta_uk: "Записатися на розбір",
+        cta_en: "Book Natal Reading"
+      },
+      {
+        id: "solar-forecast",
+        category: "consult",
+        featured: false,
+        badge_uk: "Прогноз на рік • Варшапхала",
+        badge_en: "Yearly Forecast • Varshaphala",
+        price_uk: "Запис у Direct",
+        price_en: "Book via DM",
+        title_uk: "Персональний Соляр та прогноз транзитів на рік",
+        title_en: "Personal Solar Return & Yearly Transits",
+        desc_uk: "Детальна карта твого особистого року від дня народження: ключові фокуси, сприятливі вікна для запуску проєктів, переїздів та стосунків.",
+        desc_en: "Detailed roadmap of your personal year from birthday to birthday: key themes, auspicious windows for launches, travel, and love.",
+        points_uk: [
+          "Аналіз річної карти (Варшапхала) та поточних Вімшоттарі Даш",
+          "Вплив транзитів Сатурна, Юпітера та осі Раху–Кету на твої доми",
+          "Рекомендації на кожен квартал року для максимального ресурсу"
+        ],
+        points_en: [
+          "Annual Varshaphala chart & active Vimshottari Dasha breakdown",
+          "Impact of Saturn, Jupiter & Rahu–Ketu transits on your houses",
+          "Quarter-by-quarter guidance for aligned timing and growth"
+        ],
+        cta_uk: "Замовити Соляр",
+        cta_en: "Order Yearly Forecast"
+      },
+      {
+        id: "jyotish-course",
+        category: "course",
+        featured: true,
+        badge_uk: "Авторське навчання",
+        badge_en: "Signature Course",
+        price_uk: "Анкета / Direct",
+        price_en: "Join / DM",
+        title_uk: "Авторський курс з ведичної астрології Джйотіш",
+        title_en: "Foundations of Vedic Astrology (Jyotish) Course",
+        desc_uk: "Структурована система читання натальної карти з нуля: від 9 Грах, 12 Раші та Бхав до накшатр, йог і періодів Вімшоттарі Даша.",
+        desc_en: "A structured step-by-step system to read birth charts from scratch: 9 Grahas, 12 Rashis & Bhavas, Nakshatras, Yogas, and Dashas.",
+        points_uk: [
+          "Практика на реальних картах із перших модулів та підтримка куратора",
+          "Авторські конспекти, схеми та алгоритми синтезу карти",
+          "Сертифікат та впевненість для консультування клієнтів"
+        ],
+        points_en: [
+          "Hands-on chart practice from module one with personal guidance",
+          "Structured workbooks, cheat sheets, and chart synthesis frameworks",
+          "Confidence to read charts for yourself and private clients"
+        ],
+        cta_uk: "Дізнатися програму курсу",
+        cta_en: "Explore Course Details"
+      },
+      {
+        id: "womens-circle",
+        category: "course",
+        featured: false,
+        badge_uk: "7-денний онлайн-марафон",
+        badge_en: "7-Day Online Marathon",
+        price_uk: "Доступ у Direct",
+        price_en: "Join via DM",
+        title_uk: "Жіноче коло: 7 днів розкриття енергії по Джйотіш",
+        title_en: "Women's Circle: 7 Days of Vedic Feminine Alignment",
+        desc_uk: "Трансформаційний тиждень знайомства із собою через натальну карту: жіночі архетипи, стиль, кристали, ресурсні парфуми та динаміка стосунків.",
+        desc_en: "A transformative 7-day journey through your chart: feminine archetypes, personal styling, crystals, botanical perfumes, and relationships.",
+        points_uk: [
+          "Щоденні практики за планетами та розбір твоїх природних архетипів",
+          "Підбір кристалів, кольорів та масляних ароматів за твоєю картою",
+          "Тепле підтримуюче поле жіночого кола та відповіді на запитання"
+        ],
+        points_en: [
+          "Daily planetary rituals & personal archetype exploration",
+          "Crystal, color, and botanical oil pairing tailored to your chart",
+          "Warm, supportive women's circle space with live Q&A"
+        ],
+        cta_uk: "Приєднатися до кола",
+        cta_en: "Join Women's Circle"
+      },
+      {
+        id: "mentorship",
+        category: "course",
+        featured: false,
+        badge_uk: "Особисте ведення",
+        badge_en: "1-on-1 Mentorship",
+        price_uk: "Запис у Direct",
+        price_en: "Apply via DM",
+        title_uk: "Індивідуальне астрологічне наставництво",
+        title_en: "Private Vedic Astrology Mentorship",
+        desc_uk: "Персональна робота для практикуючих астрологів або тих, хто хоче глибоко розібрати складні карти, упайї та вийти на рівень впевненої практики.",
+        desc_en: "Tailored 1-on-1 mentorship for emerging astrologers ready to master complex chart synthesis, remedies (Upayas), and client readings.",
+        points_uk: [
+          "Розбір твоїх клієнтських кейсів і складних положень у картах",
+          "Поглиблена робота з Бріхат Парашара Хора Шастра та Лал Кітаб",
+          "Побудова авторського стилю консультацій та просування блогу"
+        ],
+        points_en: [
+          "Supervision of your client cases and intricate chart combinations",
+          "Deep dive into Brihat Parashara Hora Shastra & Lal Kitab remedies",
+          "Crafting your signature consultation style and astrological brand"
+        ],
+        cta_uk: "Записатися на наставництво",
+        cta_en: "Apply for Mentorship"
+      },
+      {
+        id: "guide-rahu-ketu",
+        category: "guide",
+        featured: false,
+        badge_uk: "PDF-методичка • UA / EN",
+        badge_en: "PDF Guide • UA / EN",
+        price_uk: "Отримати в Direct",
+        price_en: "Get via DM",
+        title_uk: "Транзити Раху та Кету: кармічний вектор змін",
+        title_en: "Rahu & Ketu Transits: Karmic Axis of Change",
+        desc_uk: "Покроковий гайд, як розрахувати та прожити перехід кармічних вузлів Раху й Кету по твоїх домах від Лагни та Чандри.",
+        desc_en: "Step-by-step guide on navigating the nodal shift of Rahu and Ketu across your houses from Lagna and Moon.",
+        points_uk: [
+          "Детальний опис впливу для кожного з 12 висхідних і місячних знаків",
+          "Чіткі підказки: куди спрямовувати фокус, а що пора відпустити",
+          "Доступно українською та англійською мовами"
+        ],
+        points_en: [
+          "Detailed breakdown for all 12 Rising and Moon signs",
+          "Clear guidance on where to expand and what to release",
+          "Available in both Ukrainian and English editions"
+        ],
+        cta_uk: "Придбати методичку",
+        cta_en: "Get PDF Guide"
+      },
+      {
+        id: "guide-kids",
+        category: "guide",
+        featured: false,
+        badge_uk: "PDF-методичка • UA / EN",
+        badge_en: "PDF Guide • UA / EN",
+        price_uk: "Отримати в Direct",
+        price_en: "Get via DM",
+        title_uk: "Таланти та природа дитини в натальній карті",
+        title_en: "Child's Talents & Inner Nature in Jyotish",
+        desc_uk: "Дбайливий посібник для батьків: як побачити сильні сторони, тип сприйняття, емоційні потреби та природні здібності дитини.",
+        desc_en: "A nurturing guide for parents to understand their child's innate gifts, learning style, emotional needs, and strengths.",
+        points_uk: [
+          "Як розпізнати провідні планети, стихії та 5-й дім талантів дитини",
+          "Підбір гуртків, спорту, творчості та стилю спілкування без тиску",
+          "Доступно українською та англійською мовами"
+        ],
+        points_en: [
+          "How to identify dominant Grahas, elements, and 5th-house gifts",
+          "Aligned hobbies, sports, creativity, and supportive communication",
+          "Available in both Ukrainian and English editions"
+        ],
+        cta_uk: "Придбати методичку",
+        cta_en: "Get PDF Guide"
+      },
+      {
+        id: "guide-aroma",
+        category: "guide",
+        featured: false,
+        badge_uk: "PDF-методичка • UA / EN",
+        badge_en: "PDF Guide • UA / EN",
+        price_uk: "Отримати в Direct",
+        price_en: "Get via DM",
+        title_uk: "Ресурсна ароматерапія та масляні парфуми по Джйотіш",
+        title_en: "Vedic Resource Aromatherapy & Botanical Perfumes",
+        desc_uk: "Авторські формули натуральних масляних парфумів на основі жожоба та фракціонованого кокосу для гармонізації кожної з 9 Грах.",
+        desc_en: "Signature botanical oil perfume formulas crafted on jojoba and fractionated coconut carriers to harmonize all 9 Grahas.",
+        points_uk: [
+          "Ефірні олії сандалу, ладану, лотосу, мирри, кедру, базиліку та м'яти",
+          "Точні пропорції змішування та правила нанесення для жіночого стану",
+          "Доступно українською та англійською мовами"
+        ],
+        points_en: [
+          "Sandalwood, frankincense, lotus, myrrh, cedar, basil & mint blends",
+          "Exact dilution ratios and ritual application for energetic balance",
+          "Available in both Ukrainian and English editions"
+        ],
+        cta_uk: "Придбати методичку",
+        cta_en: "Get PDF Guide"
+      },
+      {
+        id: "guide-zodiac",
+        category: "guide",
+        featured: false,
+        badge_uk: "PDF-методичка • UA / EN",
+        badge_en: "PDF Guide • UA / EN",
+        price_uk: "Отримати в Direct",
+        price_en: "Get via DM",
+        title_uk: "Справжній знак зодіаку по Джйотіш: гід по 12 Раші",
+        title_en: "Your True Zodiac Sign in Jyotish: Guide to 12 Rashis",
+        desc_uk: "Зрозумілий і красивий путівник по різниці між західною та ведичною астрологією: як читати свою Лагну, Чандру та Сур'ю.",
+        desc_en: "A clear, beautifully illustrated guide to Vedic vs. Western zodiac: understanding your Lagna, Chandra, and Surya Rashis.",
+        points_uk: [
+          "Глибокі портрети всіх 12 знаків Раші та їхніх планет-управителів",
+          "Як поєднувати енергію висхідного та місячного знаків у житті",
+          "Доступно українською та англійською мовами"
+        ],
+        points_en: [
+          "In-depth portraits of all 12 Rashis and their planetary rulers",
+          "How to integrate your Rising and Moon signs in everyday life",
+          "Available in both Ukrainian and English editions"
+        ],
+        cta_uk: "Придбати методичку",
+        cta_en: "Get PDF Guide"
+      }
+    ];
+
+    function filterProducts(category, btnEl) {
+      currentProductFilter = category;
+      document.querySelectorAll('.product-tab').forEach(t => t.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('productsList');
+      if (!container) return;
+
+      const filtered = currentProductFilter === 'all'
+        ? productsData
+        : productsData.filter(p => p.category === currentProductFilter);
+
+      container.innerHTML = filtered.map(prod => {
+        const badge = prod[`badge_${currentLang}`];
+        const price = prod[`price_${currentLang}`];
+        const title = prod[`title_${currentLang}`];
+        const desc = prod[`desc_${currentLang}`];
+        const points = prod[`points_${currentLang}`];
+        const cta = prod[`cta_${currentLang}`];
+        const btnClass = prod.featured ? 'btn-gold' : 'btn-dark';
+
+        const pointsHtml = points.map(pt => `<li>${pt}</li>`).join('');
+
+        return `
+          <article class="product-item ${prod.featured ? 'featured' : ''}">
+            <div class="product-top-row">
+              <span class="product-badge">${badge}</span>
+              <span class="product-price">${price}</span>
+            </div>
+            <h3 class="product-title">${title}</h3>
+            <p class="product-desc">${desc}</p>
+            <ul class="product-points">${pointsHtml}</ul>
+            <div class="product-cta-row">
+              <button type="button" class="${btnClass}" onclick="inquireProduct('${prod.id}')">${cta} →</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function inquireOffer(offerKey) {
+      const msg = offerKey === 'guide-499'
+        ? (currentLang === 'uk'
+            ? "Вітаю! Хочу придбати авторську PDF-методичку (покликання, знак Місяця та таланти минулого життя) за 499 грн ✨"
+            : "Hello! I would love to get access to the Author's PDF Guide (vocation, Moon sign & past-life talents) for 499 UAH ✨")
+        : (currentLang === 'uk'
+            ? "Вітаю! Хочу замовити розбір одного питання по натальній карті Джйотіш за 1000 грн ✨"
+            : "Hello! I would love to book a One-Question Jyotish Birth Chart Reading for 1000 UAH ✨");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showToast(i18n[currentLang].toastProductCopied);
+      setTimeout(() => {
+        window.open('https://ig.me/m/astro_jyoti', '_blank');
+      }, 650);
+    }
+
+    function inquireProduct(productId) {
+      const prod = productsData.find(p => p.id === productId);
+      if (!prod) return;
+      const title = prod[`title_${currentLang}`];
+      const msg = currentLang === 'uk'
+        ? `Вітаю! Хочу дізнатися деталі та вартість: «${title}» ✨`
+        : `Hello! I would love to learn more and book: “${title}” ✨`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showToast(i18n[currentLang].toastProductCopied);
+      setTimeout(() => {
+        window.open('https://ig.me/m/astro_jyoti', '_blank');
+      }, 650);
+    }
 
     // --- 9 GRAHAS (PLANETS) ---
     const oracleGrahas = [
@@ -1372,16 +2122,8 @@
       if (!currentOracleDraw) return;
       const { graha, rashi, bhava, customQ, topic } = currentOracleDraw;
       const qLine = customQ
-        ? (currentLang === 'uk' ? `Запит: «${customQ}»
-
-` : `Question: “${customQ}”
-
-`)
-        : (topic ? (currentLang === 'uk' ? `Тема: ${topic.uk}
-
-` : `Theme: ${topic.en}
-
-`) : '');
+        ? (currentLang === 'uk' ? `Запит: «${customQ}»\n\n` : `Question: “${customQ}”\n\n`)
+        : (topic ? (currentLang === 'uk' ? `Тема: ${topic.uk}\n\n` : `Theme: ${topic.en}\n\n`) : '');
 
       const triadHeader = `${graha[`name_${currentLang}`]} • ${rashi[`name_${currentLang}`]} • ${bhava[`short_${currentLang}`]}`;
       const synth = `${graha[`essence_${currentLang}`]} ${currentLang === 'uk' ? 'Ця енергія розгортається' : 'This energy unfolds'} ${rashi[`style_${currentLang}`]} ${bhava[`sphere_${currentLang}`]}.`;
@@ -2025,11 +2767,27 @@ ${currentDailyTip.tip[`practice_${currentLang}`]}
       const sunIdx = Math.floor(sidSun / 30);
       const westIdx = Math.floor(tropSun / 30);
 
-      document.getElementById('resLagna').textContent = signs[lagnaIdx][currentLang];
+      const lagnaName = signs[lagnaIdx][currentLang];
+      const westName = signs[westIdx][currentLang];
+
+      document.getElementById('resLagna').textContent = lagnaName;
       document.getElementById('resLagnaDesc').textContent = signs[lagnaIdx][`desc_${currentLang}`];
       document.getElementById('resSun').textContent = signs[sunIdx][currentLang];
       document.getElementById('resSunDesc').textContent = signs[sunIdx][`desc_${currentLang}`];
-      document.getElementById('resWest').textContent = signs[westIdx][currentLang];
+      document.getElementById('resWest').textContent = westName;
+
+      const exampleEl = document.getElementById('lagnaDynamicExample');
+      if (exampleEl) {
+        if (lagnaIdx !== westIdx) {
+          exampleEl.innerHTML = currentLang === 'uk'
+            ? `<strong>Наприклад, у твоїй карті:</strong> по Джйотіш твій висхідний знак — <strong>${lagnaName}</strong>, хоча все життя ти могла звикнути вважати себе західним знаком <strong>${westName}</strong> (як коли по Джйотіш людина <strong>Овен</strong>, а по західній астрології звикла бути <strong>Терезами</strong>).`
+            : `<strong>For example, in your chart:</strong> your Jyotish Rising Sign is <strong>${lagnaName}</strong>, even if you always identified with your Western sign <strong>${westName}</strong> (just like being <strong>Aries</strong> in Jyotish while having lived your whole life as a Western <strong>Libra</strong>).`;
+        } else {
+          exampleEl.innerHTML = currentLang === 'uk'
+            ? `<strong>Наприклад:</strong> у Джйотіш твій висхідний знак може бути <strong>Меша (Овен)</strong>, тоді як усе життя ти звикла вважати себе західними <strong>Терезами</strong> — і саме висхідний знак задає твою справжню природу.`
+            : `<strong>For example:</strong> in Jyotish your Rising Sign may be <strong>Mesha (Aries)</strong> even if you always knew yourself as a Western <strong>Libra</strong>—and it is the Rising Sign that defines your true core.`;
+        }
+      }
 
       lastCalcSummary = currentLang === 'uk'
         ? `Мій справжній знак зодіаку по Джйотіш (@astro_jyoti):
@@ -2063,6 +2821,7 @@ ${currentDailyTip.tip[`practice_${currentLang}`]}
 
       renderDailyTipText();
       renderOracleResult();
+      renderProducts();
 
       if (document.getElementById('calcResults').classList.contains('visible')) {
         document.getElementById('jyotishForm').dispatchEvent(new Event('submit'));
@@ -2070,6 +2829,7 @@ ${currentDailyTip.tip[`practice_${currentLang}`]}
     }
 
     initDailyTip();
+    renderProducts();
   </script>
 </body>
 </html>
