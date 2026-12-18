@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@astro_jyoti — Ведичний компас Джйотіш</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #222420;
+      --bg-deeper: #181A16;
+      --parchment: #EAE5DC;
+      --parchment-soft: #DFD9CE;
+      --sage-muted: #767A6E;
+      --gold: #C8B079;
+      --gold-deep: #A98F54;
+      --ink-dark: #252722;
+      --ink-muted: #5C5E56;
+      --border-light: rgba(234, 229, 220, 0.22);
+      --border-gold: rgba(200, 176, 121, 0.45);
+      --shadow-dark: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #2F322B 0%, var(--bg-dark) 52%, var(--bg-deeper) 100%);
+      color: var(--parchment);
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      line-height: 1.55;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Тонкі небесні орбіти на фоні */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 176, 121, 0.12);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 680px;
+      height: 680px;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    body::after {
+      width: 960px;
+      height: 960px;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Верхня панель навігації */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .brand-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(234, 229, 220, 0.08);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--parchment-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--parchment);
+      color: var(--ink-dark);
+    }
+
+    /* Блок автора у темній естетиці */
+    .hero-section {
+      text-align: center;
+      padding: 10px 12px 26px;
+      position: relative;
+    }
+
+    .moon-phases-bar {
+      font-size: 13px;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+
+    .avatar-ring {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle, rgba(200,176,121,0.2) 0%, transparent 72%);
+      position: relative;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #33362F;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.18;
+      margin-bottom: 8px;
+      color: var(--parchment);
+      letter-spacing: 0.01em;
+    }
+
+    h1 span.gold-italic {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #C7C2B8;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    /* Пергаментні картки */
+    .parchment-card {
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow-dark);
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      position: relative;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--sage-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-eyebrow::before {
+      content: "✦";
+      color: var(--gold-deep);
+      font-size: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--ink-dark);
+      line-height: 1.2;
+    }
+
+    /* Інтерактивна картка дня */
+    .daily-cover {
+      background: linear-gradient(155deg, #272924 0%, #1E201C 100%);
+      color: var(--parchment);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .daily-cover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(34, 36, 32, 0.28);
+    }
+
+    .daily-symbol {
+      font-size: 24px;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .daily-cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 500;
+      color: var(--parchment);
+      margin-bottom: 6px;
+    }
+
+    .daily-cover-sub {
+      font-size: 13px;
+      color: #C4BEB3;
+      margin-bottom: 18px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .daily-reveal {
+      display: none;
+      animation: fadeUp 0.45s ease forwards;
+      background: #F4F0E8;
+      border: 1px solid #D3C9B6;
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+
+    .daily-reveal.open { display: block; }
+
+    .planet-pill {
+      display: inline-block;
+      background: var(--ink-dark);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .daily-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink-dark);
+      margin-bottom: 14px;
+    }
+
+    .daily-practice {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      background: var(--parchment);
+      border-left: 2.5px solid var(--gold-deep);
+      padding: 10px 13px;
+      border-radius: 0 12px 12px 0;
+      margin-bottom: 18px;
+    }
+
+    /* Кнопки */
+    .btn-gold {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D2BC87 0%, #B89D62 100%);
+      color: #1F211D;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(169, 143, 84, 0.28);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      width: 100%;
+      padding: 14px 22px;
+      border: 1px solid var(--ink-dark);
+      border-radius: 999px;
+      background: var(--ink-dark);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: #33362F;
+      transform: translateY(-1px);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-dark);
+      background: transparent;
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(37, 39, 34, 0.07);
+    }
+
+    /* Поля форми */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-grid .form-group { margin-bottom: 0; }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #CFC8BA;
+      background: #F5F2EB;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold-deep);
+      background: #FFFFFF;
+    }
+
+    /* Результати розрахунку */
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #D5CEC0;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    .result-box.visible { display: block; }
+
+    .result-item {
+      background: #F5F2EB;
+      border: 1px solid #D8D1C3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .result-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .result-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 4px;
+    }
+
+    .result-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Спливаюче сповіщення */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--parchment);
+      color: var(--ink-dark);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Підвал */
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #A9A49A;
+      margin-top: 12px;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 420px) {
+      .form-grid, .btn-row { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a href="https://instagram.com/astro_jyoti" target="_blank" class="brand-badge">✦ @astro_jyoti</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-uk" onclick="setLang('uk')">UA</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+
+    <!-- Блок автора -->
+    <header class="hero-section">
+      <div class="moon-phases-bar">🌑 🌒 🌓 🌕 🌗 🌘</div>
+      <div class="avatar-ring">
+        <img src="profile-banner.jpg" alt="@astro_jyoti" onerror="this.style.display='none'">
+      </div>
+      <h1 data-i18n="title">Ведичний компас Джйотіш</h1>
+      <p class="subtitle" data-i18n="subtitle">Відкрий своє послання на сьогодні та розрахуй справжню сидеричну Лагну й Сур'я Раші</p>
+    </header>
+
+    <!-- Картка підказки на день -->
+    <section class="parchment-card">
+      <span class="section-eyebrow" data-i18n="dailyEyebrow">Послання дня • Вара</span>
+      <h2 class="section-title" data-i18n="dailyTitle">Підказка на сьогодні</h2>
+
+      <div id="dailyCover" class="daily-cover" onclick="revealDailyCard()">
+        <span class="daily-symbol">✦ ☾ ✦</span>
+        <div class="daily-cover-title" data-i18n="coverTitle">Відкрити свою картку дня</div>
+        <p class="daily-cover-sub" data-i18n="coverSub">Натисни, щоб отримати ведичне налаштування за енергією планети сьогоднішнього дня</p>
+        <button type="button" class="btn-gold" style="max-width: 230px;" data-i18n="coverBtn">Отримати підказку</button>
+      </div>
+
+      <div id="dailyReveal" class="daily-reveal">
+        <span id="dailyPlanet" class="planet-pill"></span>
+        <div id="dailyQuote" class="daily-quote"></div>
+        <div id="dailyPractice" class="daily-practice"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-dark" onclick="downloadDailyStory()" data-i18n="btnStory">Зберегти для Stories</button>
+          <button type="button" class="btn-outline" onclick="copyDailyText()" data-i18n="btnCopyDaily">Скопіювати текст</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Калькулятор Джйотіш -->
+    <section class="parchment-card">
+      <span class="section-eyebrow" data-i18n="calcEyebrow">Сидеричний розрахунок • Лахірі</span>
+      <h2 class="section-title" data-i18n="calcTitle">Калькулятор Лагни та Сур'я Раші</h2>
+
+      <form id="jyotishForm" onsubmit="calculateJyotish(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="birthDate" data-i18n="lblDate">Дата народження</label>
+            <input type="date" id="birthDate" required />
+          </div>
+          <div class="form-group">
+            <label for="birthTime" data-i18n="lblTime">Час народження</label>
+            <input type="time" id="birthTime" value="12:00" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="citySelect" data-i18n="lblCity">Місто або часовий пояс народження</label>
+          <select id="citySelect">
+            <option value="50.45,30.52,2">Київ / Україна (UTC+2 / +3)</option>
+            <option value="49.84,24.03,2">Львів (UTC+2 / +3)</option>
+            <option value="46.48,30.72,2">Одеса (UTC+2 / +3)</option>
+            <option value="50.00,36.23,2">Харків (UTC+2 / +3)</option>
+            <option value="48.46,35.04,2">Дніпро (UTC+2 / +3)</option>
+            <option value="52.23,21.01,1">Варшава / Польща (UTC+1 / +2)</option>
+            <option value="52.52,13.40,1">Берлін / Німеччина (UTC+1 / +2)</option>
+            <option value="51.51,-0.13,0">Лондон / Британія (UTC+0 / +1)</option>
+            <option value="-8.65,115.22,8">Балі / Денпасар (UTC+8)</option>
+            <option value="25.20,55.27,4">Дубай / ОАЕ (UTC+4)</option>
+            <option value="40.71,-74.01,-5">Нью-Йорк / США (UTC-5 / -4)</option>
+            <option value="34.05,-118.24,-8">Лос-Анджелес / США (UTC-8 / -7)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-dark" data-i18n="btnCalc">Розрахувати за Джйотіш</button>
+      </form>
+
+      <div id="calcResults" class="result-box">
+        <div class="result-item">
+          <div class="result-label" data-i18n="resLagnaLabel">Лагна (Висхідний знак за Джйотіш)</div>
+          <div class="result-value" id="resLagna"></div>
+          <div class="result-desc" id="resLagnaDesc"></div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-label" data-i18n="resSunLabel">Сур'я Раші (Сонячний знак за Джйотіш)</div>
+          <div class="result-value" id="resSun"></div>
+          <div class="result-desc" id="resSunDesc"></div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-label" data-i18n="resWestLabel">Західний тропічний знак (для порівняння)</div>
+          <div class="result-value" id="resWest" style="font-size: 19px;"></div>
+        </div>
+
+        <button type="button" class="btn-outline" style="width: 100%; margin-top: 6px;" onclick="copyCalcResult()" data-i18n="btnCopyCalc">Скопіювати результат для Instagram</button>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footerText">Створено з любов'ю до ведичних знань •</span>
+      <a href="https://instagram.com/astro_jyoti" target="_blank">@astro_jyoti</a>
+    </footer>
+  </div>
+
+  <!-- Полотно для генерації картинки 9:16 у Stories -->
+  <canvas id="storyCanvas" width="1080" height="1920" style="display:none;"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let currentLang = 'uk';
+    let currentDailyTip = null;
+    let lastCalcSummary = '';
+
+    // Словник інтерфейсу (UA / EN)
+    const i18n = {
+      uk: {
+        title: "Ведичний компас Джйотіш",
+        subtitle: "Відкрий своє послання на сьогодні та розрахуй справжню сидеричну Лагну й Сур'я Раші",
+        dailyEyebrow: "Послання дня • Вара",
+        dailyTitle: "Підказка на сьогодні",
+        coverTitle: "Відкрити свою картку дня",
+        coverSub: "Натисни, щоб отримати ведичне налаштування за енергією планети сьогоднішнього дня",
+        coverBtn: "Отримати підказку",
+        btnStory: "Зберегти для Stories",
+        btnCopyDaily: "Скопіювати текст",
+        calcEyebrow: "Сидеричний розрахунок • Айянамша Лахірі",
+        calcTitle: "Калькулятор Лагни та Сур'я Раші",
+        lblDate: "Дата народження",
+        lblTime: "Час народження",
+        lblCity: "Місто або часовий пояс народження",
+        btnCalc: "Розрахувати за Джйотіш",
+        resLagnaLabel: "Лагна (Висхідний знак за Джйотіш)",
+        resSunLabel: "Сур'я Раші (Сонячний знак за Джйотіш)",
+        resWestLabel: "Західний тропічний знак (для порівняння)",
+        btnCopyCalc: "Скопіювати результат для Instagram",
+        footerText: "Створено з любов'ю до ведичних знань •",
+        toastCopied: "Скопійовано! Можна вставляти в Instagram ✨",
+        toastStory: "Картку для Stories збережено в галерею ✨"
+      },
+      en: {
+        title: "Vedic Jyotish Compass",
+        subtitle: "Reveal your daily guidance and calculate your true sidereal Lagna & Surya Rashi",
+        dailyEyebrow: "Daily Guidance • Vara",
+        dailyTitle: "Your Message for Today",
+        coverTitle: "Reveal Your Daily Card",
+        coverSub: "Tap to receive today's Vedic alignment guided by the ruling planet of the day",
+        coverBtn: "Reveal Guidance",
+        btnStory: "Save for Stories",
+        btnCopyDaily: "Copy Text",
+        calcEyebrow: "Sidereal Calculation • Lahiri Ayanamsa",
+        calcTitle: "Lagna & Surya Rashi Calculator",
+        lblDate: "Date of Birth",
+        lblTime: "Time of Birth",
+        lblCity: "Birth City / Timezone",
+        btnCalc: "Calculate in Jyotish",
+        resLagnaLabel: "Lagna (Vedic Rising Sign)",
+        resSunLabel: "Surya Rashi (Vedic Sun Sign)",
+        resWestLabel: "Western Tropical Sign (for comparison)",
+        btnCopyCalc: "Copy Result for Instagram",
+        footerText: "Crafted with love for Vedic wisdom •",
+        toastCopied: "Copied! Ready to paste in Instagram ✨",
+        toastStory: "Story card saved to your device ✨"
+      }
+    };
+
+    // База з 35 ведичних підказок дня (по 5 на кожен день тижня / Вару)
+    const dailyDatabase = {
+      0: {
+        planet: { uk: "Неділя • День Сур'ї (Сонця)", en: "Sunday • Day of Surya (Sun)" },
+        tips: [
+          {
+            uk: "Твоя внутрішня опора не потребує зовнішнього схвалення. Сьогодні світ відгукується на твою ясність і сміливість бути собою.",
+            practice_uk: "Практика дня: побудь 10 хвилин на ранковому світлі та сформулюй один головний намір на новий тиждень.",
+            en: "Your inner pillar needs no external validation. Today the world responds to your clarity and courage to be yourself.",
+            practice_en: "Daily ritual: spend 10 minutes in morning sunlight and set one clear intention for the week ahead."
+          },
+          {
+            uk: "Там, куди ти спрямовуєш свою увагу з любов'ю та гідністю, народжується твоя справжня сила.",
+            practice_uk: "Практика дня: зроби одну справу, яку давно відкладала, з відчуттям власної цінності.",
+            en: "Wherever you direct your attention with love and dignity, your true strength awakens.",
+            practice_en: "Daily ritual: complete one postponed task today from a place of self-worth."
+          },
+          {
+            uk: "Сонце світить без зусиль — просто тому, що така його природа. Дозволь собі сьогодні не доводити, а проявлятися.",
+            practice_uk: "Практика дня: вдягни щось у теплих золотих, медових або світлих тонах для посилення Сур'ї.",
+            en: "The Sun shines effortlessly simply because that is its nature. Today, allow yourself to radiate rather than prove.",
+            practice_en: "Daily ritual: wear warm gold, honey, or bright tones to harmonize Surya energy."
+          },
+          {
+            uk: "Коли ти чесна із собою у своїх бажаннях, Всесвіт сам розчищає шлях для їхньої реалізації.",
+            practice_uk: "Практика дня: запиши 3 речі, за які ти щиро пишаєшся собою цього місяця.",
+            en: "When you are honest with yourself about your desires, the Universe clears the path for them.",
+            practice_en: "Daily ritual: write down 3 things you are genuinely proud of this month."
+          },
+          {
+            uk: "Щедрість серця повертається сторицею. Поділися теплом, компліментом або підтримкою з тим, хто поруч.",
+            practice_uk: "Практика дня: подякуй батькові або людям, які стали для тебе наставниками.",
+            en: "Generosity of heart returns tenfold. Share warmth, a kind word, or support with someone around you.",
+            practice_en: "Daily ritual: express gratitude to your father or mentors who guided your path."
+          }
+        ]
+      },
+      1: {
+        planet: { uk: "Понеділок • День Чандри (Місяця)", en: "Monday • Day of Chandra (Moon)" },
+        tips: [
+          {
+            uk: "Не поспішай бігти у зовнішній світ, поки не почуєш тихий голос своєї інтуїції. Сьогодні твоя сила — у м'якості та спокої.",
+            practice_uk: "Практика дня: випий теплої води або трав'яного чаю без телефону в руках, спостерігаючи за диханням.",
+            en: "Do not rush into the outer world before hearing the quiet voice of your intuition. Today your power lies in softness.",
+            practice_en: "Daily ritual: drink warm water or herbal tea away from screens, simply observing your breath."
+          },
+          {
+            uk: "Твої емоції — це не перешкода, а тонкий навігатор душі. Прийми їх без осуду, як хвилі океану.",
+            practice_uk: "Практика дня: додай у вечірній ритуал аромат сандалу або жасмину для гармонізації Чандри.",
+            en: "Your emotions are not an obstacle, but a subtle compass of the soul. Accept them without judgment like ocean waves.",
+            practice_en: "Daily ritual: add sandalwood or jasmine scent to your evening routine to soothe Chandra."
+          },
+          {
+            uk: "Турбота про себе — це не розкіш, а фундамент, на якому тримається твоя жіноча енергія та ясність розуму.",
+            practice_uk: "Практика дня: ляж спати на 30 хвилин раніше та подаруй тілу повне відновлення.",
+            en: "Self-care is not a luxury—it is the foundation that holds your feminine energy and clarity of mind.",
+            practice_en: "Daily ritual: go to sleep 30 minutes earlier tonight and gift your body deep rest."
+          },
+          {
+            uk: "Сьогодні відповіді приходять не через логіку, а через відчуття «тепло / холодно» всередині. Довірся першому імпульсу.",
+            practice_uk: "Практика дня: вдягни срібло, перли або місячний камінь, обираючи світлі молочні відтінки.",
+            en: "Today answers arrive not through logic, but through your inner sense of warmth and ease. Trust your first feeling.",
+            practice_en: "Daily ritual: wear silver, pearls, or moonstone alongside soft milky shades."
+          },
+          {
+            uk: "Простір навколо тебе відображає стан твого розуму. Створи сьогодні маленький острівець тиші та краси вдома.",
+            practice_uk: "Практика дня: запали свічку ввечері та подякуй своєму дому й роду за підтримку.",
+            en: "The space around you mirrors your state of mind. Create a small sanctuary of stillness and beauty at home today.",
+            practice_en: "Daily ritual: light a candle in the evening and offer gratitude to your home and lineage."
+          }
+        ]
+      },
+      2: {
+        planet: { uk: "Вівторок • День Мангали (Марса)", en: "Tuesday • Day of Mangala (Mars)" },
+        tips: [
+          {
+            uk: "Енергія дня просить дії, а не сумнівів. Один сміливий крок сьогодні важить більше, ніж тиждень роздумів.",
+            practice_uk: "Практика дня: спрямуй вогонь Мангали в тіло — тренування, активна прогулянка або танці розблокують ресурс.",
+            en: "Today's energy calls for action over hesitation. One bold step today outweighs a week of overthinking.",
+            practice_en: "Daily ritual: channel Mangala's fire through movement—a workout, brisk walk, or dance."
+          },
+          {
+            uk: "Здорові кордони — це прояв поваги до себе та інших. Сьогодні важливо говорити «так» лише тому, що справді відгукується.",
+            practice_uk: "Практика дня: бережи голос від різкості — перетвори внутрішнє напруження на сфокусовану дію.",
+            en: "Healthy boundaries are an act of respect for yourself and others. Say yes only to what truly resonates.",
+            practice_en: "Daily ritual: keep your speech calm and transform inner tension into focused action."
+          },
+          {
+            uk: "Усередині тебе достатньо вогню, щоб зрушити з місця найскладніше завдання. Почни з перших 15 хвилин.",
+            practice_uk: "Практика дня: розбери один завал у справах або просторі, який давно забирав енергію.",
+            en: "You hold enough inner fire to move even the heaviest task forward. Begin with just 15 focused minutes.",
+            practice_en: "Daily ritual: clear one lingering task or physical clutter that has been draining your energy."
+          },
+          {
+            uk: "Сміливість — це не відсутність страху, а рішення йти за покликом серця попри невідомість.",
+            practice_uk: "Практика дня: випий теплий імбирний напій та відчуй внутрішній стрижень і впевненість.",
+            en: "Courage is not the absence of fear, but choosing to follow your heart despite the unknown.",
+            practice_en: "Daily ritual: enjoy warm ginger tea and anchor into your inner strength and clarity."
+          },
+          {
+            uk: "Захищай свій фокус: не витрачай життєву силу на суперечки, де ніхто не хоче чути істину.",
+            practice_uk: "Практика дня: зроби 5 глибоких видихів перед будь-якою важливою розмовою сьогодні.",
+            en: "Protect your focus: do not spend vital energy on arguments where no one seeks truth.",
+            practice_en: "Daily ritual: take 5 slow, deep breaths before any important conversation today."
+          }
+        ]
+      },
+      3: {
+        planet: { uk: "Середа • День Будхи (Меркурія)", en: "Wednesday • Day of Budha (Mercury)" },
+        tips: [
+          {
+            uk: "Легкість, цікавість і живий розум відкривають сьогодні потрібні двері. Одне вчасне повідомлення може змінити хід подій.",
+            practice_uk: "Практика дня: випиши всі ідеї з голови на папір, щоб звільнити простір для свіжих інсайтів.",
+            en: "Lightness, curiosity, and an agile mind open the right doors today. One timely message can shift everything.",
+            practice_en: "Daily ritual: write down all swirling ideas on paper to create room for fresh insights."
+          },
+          {
+            uk: "Твоє слово має силу створювати реальність. Обирай сьогодні формулювання, які надихають і прояснюють.",
+            practice_uk: "Практика дня: додай у день свіжі аромати м'яти, базиліку або евкаліпта для ясності думок.",
+            en: "Your words carry creative power. Choose language today that uplifts, clarifies, and connects.",
+            practice_en: "Daily ritual: refresh your senses with mint, basil, or eucalyptus aroma for mental clarity."
+          },
+          {
+            uk: "Коли ти дивишся на ситуацію з позиції дослідниці, а не контролера, рішення приходить легко й грайливо.",
+            practice_uk: "Практика дня: прочитай 10 сторінок нової книги або вивчи щось нове для душі.",
+            en: "When you view a situation with curiosity rather than control, the solution arrives effortlessly.",
+            practice_en: "Daily ritual: read 10 pages of an inspiring book or learn something new today."
+          },
+          {
+            uk: "Порядок у контактах, нотатках і думках притягує нові можливості та потрібних людей у твоє поле.",
+            practice_uk: "Практика дня: вдягни смарагдові, оливкові або свіжі зелені акценти для гармонії Будхи.",
+            en: "Clarity in your notes, messages, and thoughts magnetizes new opportunities and aligned people.",
+            practice_en: "Daily ritual: wear emerald, olive, or fresh green accents to align with Budha."
+          },
+          {
+            uk: "Не ускладнюй те, що можна вирішити простим і чесним діалогом. Сьогодні світ любить ясність.",
+            practice_uk: "Практика дня: напиши людині, про яку давно думала, з теплим привітом без приводу.",
+            en: "Do not overcomplicate what can be resolved through an honest, simple conversation.",
+            practice_en: "Daily ritual: reach out to someone you have been thinking about with a warm hello."
+          }
+        ]
+      },
+      4: {
+        planet: { uk: "Четвер • День Гуру (Юпітера)", en: "Thursday • Day of Guru (Jupiter)" },
+        tips: [
+          {
+            uk: "Усе, що відбувається зараз у твоєму житті, веде тебе до розширення й мудрості. Довірся вищому задуму свого шляху.",
+            practice_uk: "Практика дня: згадай трьох учителів або події, які навчили тебе найважливішому, і подякуй їм.",
+            en: "Everything unfolding in your life right now is guiding you toward expansion and wisdom. Trust the larger design.",
+            practice_en: "Daily ritual: honor three teachers or life moments that shaped your wisdom."
+          },
+          {
+            uk: "Справжній достаток починається зі стану вдячності за те, що вже є в твоєму житті сьогодні.",
+            practice_uk: "Практика дня: вдягни шафранові, золотисті або кремові відтінки та проведи день у стані щедрості.",
+            en: "True abundance begins with gratitude for what is already present in your life today.",
+            practice_en: "Daily ritual: wear saffron, golden, or cream tones and move through the day with generosity."
+          },
+          {
+            uk: "Не погоджуйся на менше, ніж підказує твоя душа. Гуру підтримує тих, хто обирає розвиток, сенс і чесність.",
+            practice_uk: "Практика дня: зроби маленький внесок у власне навчання або підтримай благодійну ініціативу.",
+            en: "Do not settle for less than what your soul calls for. Guru supports those who choose growth and purpose.",
+            practice_en: "Daily ritual: invest in your learning or offer a small act of charity today."
+          },
+          {
+            uk: "Іноді найкраще рішення — піднятися над ситуацією та побачити картину життя на 5 років уперед.",
+            practice_uk: "Практика дня: запали аромат ладану або кедра та запиши своє велике бачення на майбутнє.",
+            en: "Sometimes the wisest move is to rise above the moment and view your life five years ahead.",
+            practice_en: "Daily ritual: light frankincense or cedarwood and journal your long-term vision."
+          },
+          {
+            uk: "Твоя мудрість і досвід уже є опорою для інших. Ділися знаннями відкрито — і джерело ніколи не вичерпається.",
+            practice_uk: "Практика дня: поміть сьогодні 5 знаків удачі та підтримки Всесвіту навколо себе.",
+            en: "Your wisdom and lived experience already inspire others. Share freely—your inner spring never runs dry.",
+            practice_en: "Daily ritual: notice 5 signs of grace and support from the Universe around you today."
+          }
+        ]
+      },
+      5: {
+        planet: { uk: "П'ятниця • День Шукри (Венери)", en: "Friday • Day of Shukra (Venus)" },
+        tips: [
+          {
+            uk: "Краса, насолода моментом і любов до себе — це не слабкість, а твоя головна магнетична сила. Дозволь собі розквітнути.",
+            practice_uk: "Практика дня: нанеси улюблений масляний парфум із нотами лотоса, троянди чи сандалу та вповільни крок.",
+            en: "Beauty, savoring the moment, and self-love are your highest magnetic power. Allow yourself to bloom today.",
+            practice_en: "Daily ritual: apply your favorite botanical perfume with lotus, rose, or sandalwood and slow down."
+          },
+          {
+            uk: "Ти притягуєш у життя те, що випромінюєш сама. Наповни сьогодні свій простір естетикою, ніжністю та гармонією.",
+            practice_uk: "Практика дня: купи собі свіжі квіти або влаштуй гарне чаювання без поспіху.",
+            en: "You attract what you radiate. Fill your space today with aesthetics, tenderness, and grace.",
+            practice_en: "Daily ritual: gift yourself fresh flowers or enjoy an unhurried, aesthetic tea ritual."
+          },
+          {
+            uk: "Справжня цінність жінки відчувається в її спокої, смаку до життя та вмінні приймати подарунки долі з вдячністю.",
+            practice_uk: "Практика дня: вдягни перлинні, пудрові або шовковисті фактури та потіш себе чимось приємним.",
+            en: "A woman's true magnetism lives in her serenity, savoring of life, and graceful receptivity.",
+            practice_en: "Daily ritual: wear pearl, blush, or silky textures and treat yourself with tenderness."
+          },
+          {
+            uk: "Гармонія у стосунках починається з теплого, чесного контакту із собою. Люби себе так, як хочеш, щоб любили тебе.",
+            practice_uk: "Практика дня: увімкни улюблену музику, потанцюй або зроби доглядовий ритуал для тіла.",
+            en: "Harmony in relationships begins with warm, honest intimacy with yourself.",
+            practice_en: "Daily ritual: put on soulful music, dance, or indulge in a nourishing body care ritual."
+          },
+          {
+            uk: "Сьогодні день тонких задоволень і творчого потоку. Помічай красу в деталях: у світлі, ароматах, дотиках.",
+            practice_uk: "Практика дня: вдягни прикрасу з рожевим кварцом або перлами як нагадування про безумовну любов.",
+            en: "Today celebrates subtle pleasures and creative flow. Notice beauty in light, scent, and touch.",
+            practice_en: "Daily ritual: wear rose quartz or pearls as a reminder of unconditional love."
+          }
+        ]
+      },
+      6: {
+        planet: { uk: "Субота • День Шані (Сатурна)", en: "Saturday • Day of Shani (Saturn)" },
+        tips: [
+          {
+            uk: "Глибина, тиша та чесність із собою дають опору на роки вперед. Не поспішай — усе справжнє визріває у свій час.",
+            practice_uk: "Практика дня: влаштуй годину інформаційної тиші та наведи лад у важливому для тебе просторі.",
+            en: "Depth, stillness, and inner honesty build foundations that last for years. Do not rush—what is real ripens in time.",
+            practice_en: "Daily ritual: take an hour of digital silence and bring order to a meaningful corner of your space."
+          },
+          {
+            uk: "Повага до свого часу та життєвого досвіду перетворює будь-які випробування на твою внутрішню мудрість.",
+            practice_uk: "Практика дня: подякуй минулому за уроки та відпусти те, що вже виконало свою роль.",
+            en: "Respect for your time and lived journey transforms every challenge into enduring inner wisdom.",
+            practice_en: "Daily ritual: honor the lessons of the past and release what has completed its purpose."
+          },
+          {
+            uk: "Сьогодні особливо сприятливо сповільнитися, заземлитися та відчути стабільність під ногами.",
+            practice_uk: "Практика дня: прогуляйся на природі без поспіху або посидь у тиші зі співочою чашею / спокійною музикою.",
+            en: "Today favors slowing down, grounding yourself, and feeling steady support beneath your feet.",
+            practice_en: "Daily ritual: take an unhurried walk in nature or sit in stillness with calming resonance."
+          },
+          {
+            uk: "Маленькі, але регулярні кроки створюють велику долю. Зроби сьогодні одну корисну дію з терпінням і любов'ю.",
+            practice_uk: "Практика дня: допоможи старшим людям або зроби добру справу тихо, без очікування похвали.",
+            en: "Small, consistent steps shape a great destiny. Take one meaningful action today with patience and care.",
+            practice_en: "Daily ritual: support an elder or perform a quiet act of service without seeking praise."
+          },
+          {
+            uk: "Коли ти приймаєш реальність такою, якою вона є, з'являється спокійна сила змінювати її мудро.",
+            practice_uk: "Практика дня: вдягни глибокі темно-сині, графітові або стримані тони для гармонії Шані.",
+            en: "When you accept reality as it is, a calm strength arises to reshape it wisely.",
+            practice_en: "Daily ritual: wear deep navy, charcoal, or grounded tones to harmonize Shani."
+          }
+        ]
+      }
+    };
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+
+    function initDailyTip() {
+      try {
+        const now = new Date();
+        const dayOfWeek = now.getDay();
+        const dayData = dailyDatabase[dayOfWeek];
+        const todayKey = getTodayKey();
+        const storageKey = `astro_jyoti_tip_${todayKey}`;
+
+        let tipIndex = localStorage.getItem(storageKey);
+        if (tipIndex === null) {
+          tipIndex = Math.floor(Math.random() * dayData.tips.length);
+          localStorage.setItem(storageKey, tipIndex);
+        }
+
+        currentDailyTip = {
+          planet: dayData.planet,
+          tip: dayData.tips[Number(tipIndex)],
+          dateStr: todayKey
+        };
+
+        renderDailyTipText();
+
+        if (localStorage.getItem(`astro_jyoti_opened_${todayKey}`) === '1') {
+          document.getElementById('dailyCover').style.display = 'none';
+          document.getElementById('dailyReveal').classList.add('open');
+        }
+      } catch (err) {
+        console.error('Daily tip initialization error:', err);
+      }
+    }
+
+    function renderDailyTipText() {
+      if (!currentDailyTip) return;
+      document.getElementById('dailyPlanet').textContent = currentDailyTip.planet[currentLang];
+      document.getElementById('dailyQuote').textContent = `«${currentDailyTip.tip[currentLang]}»`;
+      document.getElementById('dailyPractice').textContent = currentDailyTip.tip[`practice_${currentLang}`];
+    }
+
+    function revealDailyCard() {
+      try {
+        localStorage.setItem(`astro_jyoti_opened_${getTodayKey()}`, '1');
+      } catch (e) {}
+      document.getElementById('dailyCover').style.display = 'none';
+      document.getElementById('dailyReveal').classList.add('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(i18n[currentLang].toastCopied);
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast(i18n[currentLang].toastCopied);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(area);
+    }
+
+    function copyDailyText() {
+      if (!currentDailyTip) return;
+      const text = `${currentDailyTip.planet[currentLang]}\n\n«${currentDailyTip.tip[currentLang]}»\n\n${currentDailyTip.tip[`practice_${currentLang}`]}\n\n— @astro_jyoti`;
+      copyTextSafe(text);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+      return currentY + lineHeight;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function downloadDailyStory() {
+      if (!currentDailyTip) return;
+      const canvas = document.getElementById('storyCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+
+      // Глибокий графітово-оливковий фон
+      const grad = ctx.createRadialGradient(W/2, 260, 80, W/2, H/2, 1200);
+      grad.addColorStop(0, '#31342C');
+      grad.addColorStop(0.55, '#222420');
+      grad.addColorStop(1, '#171915');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Небесні орбіти
+      ctx.strokeStyle = 'rgba(200, 176, 121, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(W / 2, 340, 440, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 680, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+
+      // Фази Місяця та зірочки зверху
+      ctx.fillStyle = '#C8B079';
+      ctx.font = '32px serif';
+      ctx.fillText('✦   🌑  🌒  🌓  🌕  🌗  🌘   ✦', W / 2, 195);
+
+      // Заголовок
+      ctx.fillStyle = '#EAE5DC';
+      ctx.font = '600 28px "Plus Jakarta Sans", sans-serif';
+      const headerLabel = currentLang === 'uk' ? 'ПІДКАЗКА ДНЯ • ДЖЙОТІШ' : 'DAILY GUIDANCE • JYOTISH';
+      ctx.fillText(headerLabel, W / 2, 275);
+
+      // Дата
+      const now = new Date();
+      const dateFormatted = now.toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'en-US', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      ctx.fillStyle = '#B4AEA2';
+      ctx.font = '400 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(dateFormatted, W / 2, 325);
+
+      // Пергаментна картка всередині
+      roundRect(ctx, 86, 405, W - 172, 1140, 46);
+      ctx.fillStyle = '#EAE5DC';
+      ctx.fill();
+      ctx.strokeStyle = '#C8B079';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Темна плашка планети дня
+      roundRect(ctx, W/2 - 270, 475, 540, 58, 29);
+      ctx.fillStyle = '#252722';
+      ctx.fill();
+
+      ctx.fillStyle = '#C8B079';
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(currentDailyTip.planet[currentLang], W / 2, 513);
+
+      // Головна цитата
+      ctx.fillStyle = '#252722';
+      ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
+      const quoteText = `«${currentDailyTip.tip[currentLang]}»`;
+      let nextY = wrapCanvasText(ctx, quoteText, W / 2, 660, 790, 76);
+
+      // Золотий розділювач
+      nextY += 45;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 110, nextY);
+      ctx.lineTo(W / 2 + 110, nextY);
+      ctx.strokeStyle = '#A98F54';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Текст практики дня
+      nextY += 75;
+      ctx.fillStyle = '#5C5E56';
+      ctx.font = '400 33px "Plus Jakarta Sans", sans-serif';
+      wrapCanvasText(ctx, currentDailyTip.tip[`practice_${currentLang}`], W / 2, nextY, 770, 48);
+
+      // Підпис бренду внизу
+      ctx.fillStyle = '#C8B079';
+      ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('✦ @astro_jyoti ✦', W / 2, 1675);
+
+      ctx.fillStyle = '#B4AEA2';
+      ctx.font = '400 25px "Plus Jakarta Sans", sans-serif';
+      const cta = currentLang === 'uk' ? 'Відкрий свою картку дня за посиланням у профілі' : 'Reveal your daily card via the link in bio';
+      ctx.fillText(cta, W / 2, 1725);
+
+      const link = document.createElement('a');
+      link.download = `astro-jyoti-day-${currentDailyTip.dateStr}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(i18n[currentLang].toastStory);
+    }
+
+    // Сидеричний калькулятор Джйотіш (Айянамша Лахірі)
+    const signs = [
+      { uk: "Меша (Овен)", en: "Mesha (Aries)", desc_uk: "Вогонь ініціативи, першопрохідництва, сміливості та прямої дії.", desc_en: "Fire of initiative, pioneering spirit, courage, and direct action." },
+      { uk: "Врішабха (Телець)", en: "Vrishabha (Taurus)", desc_uk: "Земна стабільність, естетика, чуттєвість, глибокі цінності та ресурсність.", desc_en: "Earthly stability, aesthetics, sensuality, deep values, and resourcefulness." },
+      { uk: "Мітхуна (Близнюки)", en: "Mithuna (Gemini)", desc_uk: "Живий інтелект, комунікація, цікавість, гнучкість та сила слова.", desc_en: "Agile intellect, communication, curiosity, adaptability, and the power of words." },
+      { uk: "Карка (Рак)", en: "Karka (Cancer)", desc_uk: "Глибока інтуїція, емпатія, турбота, емоційна мудрість та зв'язок із родом.", desc_en: "Deep intuition, empathy, nurturing care, emotional wisdom, and lineage connection." },
+      { uk: "Сімха (Лев)", en: "Simha (Leo)", desc_uk: "Сонячна гідність, творче самовираження, благородство та лідерство серця.", desc_en: "Solar dignity, creative self-expression, nobility, and heart-centered leadership." },
+      { uk: "Канья (Діва)", en: "Kanya (Virgo)", desc_uk: "Ясність аналізу, увага до деталей, зцілення, служіння та внутрішній порядок.", desc_en: "Analytical clarity, attention to detail, healing, service, and inner order." },
+      { uk: "Тула (Терези)", en: "Tula (Libra)", desc_uk: "Мистецтво балансу, дипломатія, партнерство, витончений смак і гармонія.", desc_en: "Art of balance, diplomacy, partnership, refined taste, and harmony." },
+      { uk: "Врішчіка (Скорпіон)", en: "Vrishchika (Scorpio)", desc_uk: "Глибина трансформації, проникливість, психологічна сила та магнетизм.", desc_en: "Depth of transformation, insight, psychological strength, and magnetism." },
+      { uk: "Дхану (Стрілець)", en: "Dhanu (Sagittarius)", desc_uk: "Пошук вищої істини, дхарма, філософія, оптимізм та розширення горизонтів.", desc_en: "Quest for higher truth, dharma, philosophy, optimism, and expanding horizons." },
+      { uk: "Макара (Козеріг)", en: "Makara (Capricorn)", desc_uk: "Стратегічна витримка, відповідальність, структура та майстерність у справі.", desc_en: "Strategic endurance, responsibility, structure, and mastery in action." },
+      { uk: "Кумбха (Водолій)", en: "Kumbha (Aquarius)", desc_uk: "Нестандартне бачення майбутнього, свобода духу, гуманізм та новаторство.", desc_en: "Visionary outlook, freedom of spirit, humanitarian ideals, and innovation." },
+      { uk: "Міна (Риби)", en: "Meena (Pisces)", desc_uk: "Духовна глибина, творчий потік, співчуття, містицизм та інтуїтивне знання.", desc_en: "Spiritual depth, creative flow, compassion, mysticism, and intuitive knowing." }
+    ];
+
+    function norm360(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function calculateJyotish(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById('birthDate').value;
+      const timeVal = document.getElementById('birthTime').value;
+      const [lat, lon, tz] = document.getElementById('citySelect').value.split(',').map(Number);
+
+      if (!dateVal || !timeVal) return;
+
+      const [year, month, day] = dateVal.split('-').map(Number);
+      const [hour, minute] = timeVal.split(':').map(Number);
+
+      const utHour = hour + minute / 60 - tz;
+      const jd = Date.UTC(year, month - 1, day, 0, 0, 0) / 86400000 + 2440587.5 + utHour / 24;
+      const T = (jd - 2451545.0) / 36525.0;
+
+      const L0 = norm360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+      const M = norm360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+      const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+              + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+              + 0.000289 * Math.sin(3 * M);
+      const tropSun = norm360(L0 + C);
+
+      const yearsSince2000 = (jd - 2451545.0) / 365.25;
+      const ayanamsa = 23.853 + 0.013969 * yearsSince2000;
+      const sidSun = norm360(tropSun - ayanamsa);
+
+      const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
+      const lst = norm360(gmst + lon) * Math.PI / 180;
+
+      const eps = (23.439291 - 0.0130042 * T) * Math.PI / 180;
+      const phi = lat * Math.PI / 180;
+
+      const y = -Math.cos(lst);
+      const x = Math.sin(lst) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps);
+      const tropAsc = norm360(Math.atan2(y, x) * 180 / Math.PI);
+      const sidAsc = norm360(tropAsc - ayanamsa);
+
+      const lagnaIdx = Math.floor(sidAsc / 30);
+      const sunIdx = Math.floor(sidSun / 30);
+      const westIdx = Math.floor(tropSun / 30);
+
+      document.getElementById('resLagna').textContent = signs[lagnaIdx][currentLang];
+      document.getElementById('resLagnaDesc').textContent = signs[lagnaIdx][`desc_${currentLang}`];
+      document.getElementById('resSun').textContent = signs[sunIdx][currentLang];
+      document.getElementById('resSunDesc').textContent = signs[sunIdx][`desc_${currentLang}`];
+      document.getElementById('resWest').textContent = signs[westIdx][currentLang];
+
+      lastCalcSummary = currentLang === 'uk'
+        ? `Моя карта за Джйотіш (@astro_jyoti):\n✨ Лагна: ${signs[lagnaIdx].uk}\n☀️ Сур'я Раші: ${signs[sunIdx].uk}`
+        : `My Vedic Jyotish Chart (@astro_jyoti):\n✨ Lagna: ${signs[lagnaIdx].en}\n☀️ Surya Rashi: ${signs[sunIdx].en}`;
+
+      document.getElementById('calcResults').classList.add('visible');
+    }
+
+    function copyCalcResult() {
+      if (!lastCalcSummary) return;
+      copyTextSafe(lastCalcSummary);
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btn-uk').classList.toggle('active', lang === 'uk');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+
+      renderDailyTipText();
+
+      if (document.getElementById('calcResults').classList.contains('visible')) {
+        document.getElementById('jyotishForm').dispatchEvent(new Event('submit'));
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initDailyTip);
+  </script>
+</body>
+</html>
